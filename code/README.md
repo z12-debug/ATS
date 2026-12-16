@@ -1,6 +1,5 @@
-# F4 · ATS 招聘单点模块生产级交付版（测试工程师候选人申请推进）
+#  ATS 招聘单点模块生产级交付版（测试工程师候选人申请推进）
 
-> 这是在 F1（需求与原型）、F2（MVP）、F3（智能任务链）同一模块基础上的 F4 加固版本：
 > 增加 **3 角色服务端鉴权、阶段状态机、操作日志、AI 运行记录与人工复核分离、异常降级、隐私脱敏、运行指标、备份恢复与自动化验收测试**。
 > 技术上刻意做成 **零第三方依赖**（Python 标准库 + SQLite + 原生 HTML/JS），任何人拿到目录都能直接跑起来。
 
@@ -19,20 +18,18 @@
 ## 2. 启动（3 步）
 
 ```bash
-# 1) 进入项目目录
-cd F4代码
 
-# 2) 启动服务（默认 127.0.0.1:8088）
+# 1) 启动服务（默认 127.0.0.1:8088）
 python server.py
 
-# 3) 浏览器访问
+# 2) 浏览器访问
 http://127.0.0.1:8088
 ```
 
 首次启动会自动创建 `data/f4.db` 并写入 6 条虚构申请数据。看到如下输出即成功：
 
 ```
- F4 · 招聘单点模块生产级交付演示  F4-2.2
+ 招聘单点模块生产级交付演示  F4-2.2
  访问地址: http://127.0.0.1:8088
  演示账号: hr01/hr123456 · iv01/iv123456 · admin/admin123456
 ```
@@ -52,7 +49,7 @@ http://127.0.0.1:8088
 netsh advfirewall firewall add rule name="F4 ATS 8088" dir=in action=allow protocol=TCP localport=8088
 
 # 不同网络：不用隧道，直接用静态版（无需 Python、无需数据库、本机不用开机）
-cd F4静态版 && python -m http.server 8090    # 本机自测；对外就把整个目录上传到静态托管
+cd 静态版 && python -m http.server 8090    # 本机自测；对外就把整个目录上传到静态托管
 #   账号与代码版一致：hr01/hr123456、iv01/iv123456、admin/admin123456
 ```
 
@@ -89,7 +86,7 @@ cd F4静态版 && python -m http.server 8090    # 本机自测；对外就把整
 ## 5. 目录结构
 
 ```
-F4代码/
+代码/
 ├── server.py              # 服务端：HTTP 路由 + 鉴权 + 业务 + SQLite + AI 调用/降级（单文件，约 800 行）
 ├── web/
 │   └── index.html         # 单页前端：登录、看板、详情、日志、AI 记录、指标、系统管理
@@ -142,7 +139,6 @@ curl -b iv.txt -X POST http://127.0.0.1:8088/api/applications/A002/stage \
 ## 7. 自动化测试
 
 ```bash
-cd F4代码
 python tests/test_api.py -v
 python tests/test_concurrent.py
 ```
