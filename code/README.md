@@ -98,7 +98,7 @@ cd 静态版 && python -m http.server 8090    # 本机自测；对外就把整�
 │   └── test_concurrent.py # 并发与重复操作验证（8 并发 × 4 场景 + 一致性核对）
 ├── backups/               # 备份文件与恢复核验副本
 ├── scripts/
-│   └── export_f5_dataset.py  # 导出 F5 评测用脱敏样例（一行一次运行，多复核聚合成数组）
+│   └── export_f5_dataset.py  # 导出评测用脱敏样例（一行一次运行，多复核聚合成数组）
 ├── config.json            # 本地配置（含密钥，**不入库、不进交付包**）
 ├── .gitignore             # 排除 config.json / *.db / 运行产物
 ├── config.example.json    # 可选配置模板（端口、模型地址、超时）
