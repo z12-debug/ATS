@@ -12,7 +12,7 @@
 | 操作系统 | Windows 10/11、macOS、Linux 均可 |
 | Python | 3.9 及以上（本机实测 3.11.5） |
 | 依赖 | **无**。不需要 pip install、不需要 Node.js、不需要数据库服务 |
-| 数据库 | SQLite，文件 `data/f4.db`，首次启动自动建表并导入种子数据 |
+| 数据库 | SQLite，文件 `data/.db`，首次启动自动建表并导入种子数据 |
 | 浏览器 | Chrome / Edge 最新版 |
 
 ## 2. 启动（3 步）
@@ -26,10 +26,10 @@ python server.py
 http://127.0.0.1:8088
 ```
 
-首次启动会自动创建 `data/f4.db` 并写入 6 条虚构申请数据。看到如下输出即成功：
+首次启动会自动创建 `data/.db` 并写入 6 条虚构申请数据。看到如下输出即成功：
 
 ```
- 招聘单点模块生产级交付演示  F4-2.2
+ 招聘单点模块生产级交付演示
  访问地址: http://127.0.0.1:8088
  演示账号: hr01/hr123456 · iv01/iv123456 · admin/admin123456
 ```
@@ -42,11 +42,11 @@ http://127.0.0.1:8088
 |---|---|---|
 | 仅本机 | 默认 `host: 127.0.0.1` | `http://127.0.0.1:8088` |
 | 同一局域网（要看真实服务端） | `config.json` 改 `"host": "0.0.0.0"`，防火墙放行 8088 | `http://<本机内网IP>:8088` |
-| 不同网络 / 要长期链接（只看界面与交互） | 发 `F4静态版/` 目录：双击 `index.html`，或上传到任意静态托管 | 静态托管的 https 地址（长期不变） |
+| 不同网络 / 要长期链接（只看界面与交互） | 发 `静态版/` 目录：双击 `index.html`，或上传到任意静态托管 | 静态托管的 https 地址（长期不变） |
 
 ```bash
 # 局域网放行（管理员终端，仅放行这一个端口）
-netsh advfirewall firewall add rule name="F4 ATS 8088" dir=in action=allow protocol=TCP localport=8088
+netsh advfirewall firewall add rule name=" ATS 8088" dir=in action=allow protocol=TCP localport=8088
 
 # 不同网络：不用隧道，直接用静态版（无需 Python、无需数据库、本机不用开机）
 cd 静态版 && python -m http.server 8090    # 本机自测；对外就把整个目录上传到静态托管
