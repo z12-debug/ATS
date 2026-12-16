@@ -1,0 +1,179 @@
+{
+ "job": {
+  "jobId": "J001",
+  "title": "测试工程师",
+  "department": "质量保障部",
+  "location": "深圳",
+  "headcount": 2,
+  "level": "中级（3-5 年）",
+  "jdSummary": "负责产品功能测试与接口测试；具备自动化测试经验；熟悉 Python/pytest 优先；有 AI 测试经验者加分。",
+  "requiredSkills": [
+   "功能测试用例设计",
+   "接口测试",
+   "脚本语言",
+   "自动化测试"
+  ],
+  "bonusSkills": [
+   "性能测试",
+   "AI 测试",
+   "CI/CD",
+   "安全测试"
+  ],
+  "stages": [
+   "简历待处理",
+   "简历筛选",
+   "技术初筛",
+   "面试安排",
+   "人工评估"
+  ],
+  "mustHave": [
+   {
+    "name": "功能测试用例设计",
+    "keywords": [
+     "功能测试",
+     "用例设计",
+     "测试用例",
+     "黑盒"
+    ]
+   },
+   {
+    "name": "接口测试",
+    "keywords": [
+     "接口测试",
+     "接口自动化",
+     "postman"
+    ]
+   },
+   {
+    "name": "脚本语言",
+    "keywords": [
+     "python",
+     "脚本",
+     "pytest",
+     "java",
+     "shell"
+    ]
+   },
+   {
+    "name": "自动化测试",
+    "keywords": [
+     "自动化测试",
+     "自动化",
+     "selenium",
+     "ui 自动化"
+    ]
+   }
+  ]
+ },
+ "applications": [
+  {
+   "id": "A001",
+   "candidate": {
+    "name": "张三",
+    "phone": "13800138001",
+    "email": "zhangsan@example.com",
+    "resumeSummary": "3 年软件测试经验，熟悉功能测试、接口测试，使用过 Python + pytest，有自动化测试项目经验，无 AI 测试经验。"
+   },
+   "jobId": "J001",
+   "currentStage": "简历筛选",
+   "owner": "HR-小青",
+   "evalResult": "HR 初筛通过",
+   "notes": "候选人周一可约技术初筛",
+   "createdAt": 1792310056311,
+   "updatedAt": 1792310056311,
+   "rejectReason": null,
+   "interviewerId": null
+  },
+  {
+   "id": "A002",
+   "candidate": {
+    "name": "李四",
+    "phone": "13800138002",
+    "email": "lisi@example.com",
+    "resumeSummary": "5 年测试经验，熟悉功能测试、接口测试、性能测试、安全测试，有大型项目测试负责人经验，有 AI 测试实践经验。联系方式 13800138002，邮箱 lisi@example.com。",
+    "idCard": "110101199001011237"
+   },
+   "jobId": "J001",
+   "currentStage": "技术初筛",
+   "owner": "测试负责人-王工",
+   "evalResult": "技术初筛通过，技术深度符合预期",
+   "notes": "简历优秀，技术初筛已通过，可以安排面试",
+   "createdAt": 1792137256311,
+   "updatedAt": 1792569256311,
+   "rejectReason": null,
+   "interviewerId": "U002"
+  },
+  {
+   "id": "A003",
+   "candidate": {
+    "name": "王五",
+    "phone": "13800138003",
+    "email": "wangwu@example.com",
+    "resumeSummary": "1 年测试经验，主要是手动功能测试，无自动化测试经验。"
+   },
+   "jobId": "J001",
+   "currentStage": "已淘汰",
+   "owner": "HR-小青",
+   "evalResult": "HR 初筛不通过",
+   "notes": "",
+   "createdAt": 1792396456311,
+   "updatedAt": 1792482856311,
+   "rejectReason": "经验不足，不满足中级测试工程师要求",
+   "interviewerId": null
+  },
+  {
+   "id": "A004",
+   "candidate": {
+    "name": "赵六",
+    "phone": "13800138004",
+    "email": "zhaoliu@example.com",
+    "resumeSummary": "4 年测试经验，熟悉 Python 自动化、接口测试、pytest 框架，有 CI/CD 集成经验，负责过核心交易链路的回归测试。"
+   },
+   "jobId": "J001",
+   "currentStage": "面试安排",
+   "owner": "HR-小青",
+   "evalResult": "技术初筛通过",
+   "notes": "技术初筛表现优秀，建议进入面试",
+   "createdAt": 1791964456311,
+   "updatedAt": 1792482856311,
+   "rejectReason": null,
+   "interviewerId": "U002"
+  },
+  {
+   "id": "A005",
+   "candidate": {
+    "name": "钱七",
+    "phone": "13800138005",
+    "email": "qianqi@example.com",
+    "resumeSummary": "2 年测试经验，熟悉 Selenium、Web 自动化测试。"
+   },
+   "jobId": "J001",
+   "currentStage": "简历待处理",
+   "owner": "HR-小青",
+   "evalResult": "待评估",
+   "notes": "",
+   "createdAt": 1792569256311,
+   "updatedAt": 1792569256311,
+   "rejectReason": null,
+   "interviewerId": null
+  },
+  {
+   "id": "A006",
+   "candidate": {
+    "name": "孙八",
+    "phone": "13800138006",
+    "email": "sunba@example.com",
+    "resumeSummary": ""
+   },
+   "jobId": "J001",
+   "currentStage": "简历筛选",
+   "owner": "HR-小青",
+   "evalResult": "",
+   "notes": "简历附件上传失败，待候选人补充",
+   "createdAt": 1792223656311,
+   "updatedAt": 1792223656311,
+   "rejectReason": null,
+   "interviewerId": "U002"
+  }
+ ]
+}

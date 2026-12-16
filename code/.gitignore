@@ -1,0 +1,16 @@
+# 运行配置与数据一律不入库：config.json 可能含真实 API Key，*.db 含候选人数据与会话
+config.json
+data/*.db
+data/*.db-wal
+data/*.db-shm
+backups/*.db
+f5_samples.json
+
+# 运行产物
+__pycache__/
+*.pyc
+*.pyo
+*.log
+*.bak
+*.tmp
+.DS_Store

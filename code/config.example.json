@@ -1,0 +1,19 @@
+{
+  "host": "127.0.0.1",
+  "port": 8088,
+  "ai": {
+    "apiKey": "",
+    "baseUrl": "https://ark.cn-beijing.volces.com/api/v3",
+    "model": "你的模型名或推理接入点ID（如 ep-xxxx）",
+    "timeout": 60,
+    "fallbackToRules": true,
+    "promptVersion": "f4-v1.3"
+  },
+  "thresholds": {
+    "successRateMin": 80.0,
+    "successRateCritical": 60.0,
+    "avgLatencyMaxMs": 45000.0,
+    "deniedOpsMax": 5,
+    "pendingReviewMax": 3
+  }
+}

@@ -1,0 +1,1091 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>F4 · 测试工程师候选人申请推进（生产级交付版）</title>
+<style>
+  /* ============ 设计令牌（深色） ============ */
+  :root{
+    --bg:#07070a;
+    --app:#0b0b0f;
+    --sidebar:#0a0a0e;
+    --panel:#121217;
+    --panel-2:#17171e;
+    --panel-3:#1c1c25;
+    --line:#23232e;
+    --line-soft:#1a1a22;
+    --text:#f3f3f6;
+    --text-2:#a2a2ae;
+    --text-3:#6d6d7b;
+    --violet:#a855f7;
+    --violet-2:#c084fc;
+    --violet-3:#7c3aed;
+    --violet-dim:rgba(168,85,247,.13);
+    --green:#4ade80;
+    --green-dim:rgba(74,222,128,.12);
+    --amber:#fbbf24;
+    --amber-dim:rgba(251,191,36,.12);
+    --red:#f87171;
+    --red-dim:rgba(248,113,113,.12);
+    --cyan:#22d3ee;
+    --pink:#f472b6;
+    --blue:#60a5fa;
+    --radius:13px;
+  }
+  *{box-sizing:border-box}
+  :root{color-scheme:dark}
+  html,body{height:100%}
+  body{
+    margin:0;
+    font-family:"Inter","Segoe UI","PingFang SC","Microsoft YaHei",system-ui,sans-serif;
+    background:var(--bg);color:var(--text);font-size:13px;
+    -webkit-font-smoothing:antialiased;
+  }
+  button{font-family:inherit;cursor:pointer}
+  a{color:var(--violet-2);text-decoration:none}
+  a:hover{text-decoration:underline}
+  .hidden{display:none !important}
+  ::-webkit-scrollbar{width:8px;height:8px}
+  ::-webkit-scrollbar-thumb{background:#26262f;border-radius:8px}
+  ::-webkit-scrollbar-thumb:hover{background:#33333f}
+  ::-webkit-scrollbar-track{background:transparent}
+  ::selection{background:rgba(168,85,247,.3)}
+
+  /* ============ 登录 ============ */
+  .login-wrap{
+    min-height:100vh;display:flex;align-items:center;justify-content:center;padding:24px;
+    background:
+      radial-gradient(680px 420px at 18% -6%,rgba(124,58,237,.20),transparent 62%),
+      radial-gradient(560px 380px at 88% 108%,rgba(168,85,247,.13),transparent 60%),
+      var(--bg);
+  }
+  .login-card{
+    width:940px;max-width:100%;background:var(--app);border:1px solid var(--line);
+    border-radius:18px;overflow:hidden;display:flex;
+    box-shadow:0 32px 90px rgba(0,0,0,.65),0 0 0 1px rgba(255,255,255,.02) inset;
+  }
+  .login-left{
+    width:53%;padding:38px 34px;color:var(--text-2);position:relative;
+    background:linear-gradient(160deg,rgba(124,58,237,.16),rgba(11,11,15,.2) 46%),#0c0c11;
+    border-right:1px solid var(--line-soft);
+  }
+  .login-left h1{font-size:22px;margin:0 0 8px;font-weight:600;color:#fff;letter-spacing:-.2px;line-height:1.35}
+  .login-left .sub{color:var(--text-3);font-size:12px;margin-bottom:24px;letter-spacing:.2px}
+  .login-left ul{padding-left:0;list-style:none;line-height:1.9;font-size:12.5px;color:var(--text-2);margin:0}
+  .login-left ul li{position:relative;padding-left:18px;margin-bottom:7px}
+  .login-left ul li:before{
+    content:"";position:absolute;left:0;top:8px;width:6px;height:6px;border-radius:50%;
+    background:var(--violet);box-shadow:0 0 8px rgba(168,85,247,.8);
+  }
+  .login-left .tag{
+    display:inline-block;margin-top:22px;padding:5px 11px;border:1px solid var(--line);
+    border-radius:999px;font-size:11px;color:var(--text-2);background:var(--panel-2);
+  }
+  .login-right{width:47%;padding:40px 34px;display:flex;flex-direction:column;justify-content:center}
+  .login-right h2{margin:0 0 6px;font-size:17px;font-weight:600;color:#fff}
+  .login-right p.hint{margin:0 0 22px;color:var(--text-3);font-size:12px;line-height:1.6}
+  .field{margin-bottom:14px}
+  .field label{display:block;font-size:11.5px;color:var(--text-3);margin-bottom:7px;letter-spacing:.3px}
+  .field input{
+    width:100%;padding:10px 12px;background:var(--panel);border:1px solid var(--line);
+    border-radius:9px;font-size:13px;color:var(--text);outline:none;transition:border-color .15s,box-shadow .15s;
+  }
+  .field input::placeholder{color:#4f4f5c}
+  .field input:focus{border-color:rgba(168,85,247,.6);box-shadow:0 0 0 3px rgba(168,85,247,.14)}
+  .btn{
+    border:1px solid transparent;border-radius:9px;padding:9px 16px;font-size:12.5px;font-weight:500;
+    background:linear-gradient(180deg,#a855f7,#8b3ff0);color:#fff;
+    box-shadow:0 1px 0 rgba(255,255,255,.16) inset,0 6px 18px rgba(124,58,237,.28);
+    transition:filter .15s,transform .08s;
+  }
+  .btn:hover{filter:brightness(1.1)}
+  .btn:active{transform:translateY(1px)}
+  .btn.ghost{background:var(--panel-2);border-color:var(--line);color:var(--text-2);box-shadow:none}
+  .btn.ghost:hover{background:var(--panel-3);color:var(--text);filter:none}
+  .btn.danger{background:linear-gradient(180deg,#f87171,#e0474c);box-shadow:0 6px 18px rgba(239,68,68,.25)}
+  .btn.small{padding:5px 11px;font-size:11.5px;border-radius:8px}
+  .btn:disabled{opacity:.38;cursor:not-allowed;filter:none}
+  .accounts{display:flex;gap:8px;margin-top:22px;flex-wrap:wrap}
+  .accounts:before{content:"快速登录";width:100%;font-size:10.5px;color:var(--text-3);letter-spacing:.06em;margin-bottom:2px}
+  .acct{
+    border:1px solid var(--line);border-radius:9px;padding:7px 11px;font-size:11.5px;
+    color:var(--text-2);background:var(--panel);cursor:pointer;transition:.15s;
+  }
+  .acct:hover{border-color:rgba(168,85,247,.5);color:var(--violet-2);background:var(--violet-dim)}
+  .err{color:var(--red);font-size:11.5px;min-height:18px;margin-top:9px}
+
+  /* ============ 主框架 ============ */
+  .shell{display:flex;min-height:100vh;background:var(--bg)}
+
+  /* 侧边栏 */
+  .sidebar{
+    width:212px;flex:0 0 212px;background:var(--sidebar);padding:14px 10px 12px;
+    display:flex;flex-direction:column;border-right:1px solid var(--line-soft);
+  }
+  .brand{display:flex;align-items:center;gap:9px;padding:4px 6px 14px}
+  .brand .dot{
+    width:27px;height:27px;flex:0 0 27px;border-radius:8px;display:flex;align-items:center;justify-content:center;
+    background:linear-gradient(145deg,#c084fc,#7c3aed);color:#fff;font-size:11px;font-weight:700;
+    box-shadow:0 4px 14px rgba(124,58,237,.45);
+  }
+  .brand b{color:#fff;font-size:13px;font-weight:600;display:block;line-height:1.25;letter-spacing:-.1px}
+  .brand span{font-size:10.5px;color:var(--text-3);letter-spacing:.2px}
+  .brand-txt{min-width:0}
+
+  .nav-group{margin-top:14px}
+  .nav-label{
+    font-size:9.5px;color:#50505d;letter-spacing:.10em;text-transform:uppercase;
+    padding:0 8px 7px;font-weight:600;
+  }
+  .nav{display:flex;flex-direction:column;gap:2px}
+  .nav button{
+    text-align:left;background:transparent;border:0;color:var(--text-2);
+    padding:8px 9px;border-radius:8px;font-size:12.5px;
+    display:flex;align-items:center;gap:9px;width:100%;transition:background .13s,color .13s;
+  }
+  .nav button svg{width:15px;height:15px;flex:0 0 15px;opacity:.72;stroke:currentColor;fill:none;stroke-width:1.7}
+  .nav button .txt{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .nav button:hover{background:#15151c;color:var(--text)}
+  .nav button:hover svg{opacity:1}
+  .nav button.active{background:var(--panel-3);color:#fff;box-shadow:0 0 0 1px rgba(255,255,255,.04) inset}
+  .nav button.active svg{opacity:1;stroke:var(--violet-2)}
+  .nav .badge-n{
+    background:#2a2a36;color:var(--text-2);font-size:10px;padding:1px 6px;border-radius:9px;
+    font-variant-numeric:tabular-nums;
+  }
+  .nav button.active .badge-n{background:rgba(168,85,247,.22);color:var(--violet-2)}
+
+  /* 主区 */
+  .main{flex:1;min-width:0;display:flex;flex-direction:column;background:var(--app)}
+  .topbar{
+    height:62px;display:flex;align-items:center;padding:0 20px;gap:12px;
+    border-bottom:1px solid var(--line-soft);background:rgba(11,11,15,.86);
+    position:sticky;top:0;z-index:30;backdrop-filter:blur(10px);
+  }
+  .tb-left{min-width:0}
+  .crumb{display:flex;align-items:center;gap:6px;font-size:10.5px;color:var(--text-3);margin-bottom:2px}
+  .crumb i{width:5px;height:5px;border-radius:50%;background:var(--violet);box-shadow:0 0 7px rgba(168,85,247,.9)}
+  .topbar h2{font-size:15px;margin:0;font-weight:600;color:#fff;letter-spacing:-.2px;line-height:1.25}
+  .topbar .env{
+    font-size:10.5px;color:#c4b5fd;background:rgba(168,85,247,.12);
+    border:1px solid rgba(168,85,247,.26);padding:2px 8px;border-radius:999px;white-space:nowrap;
+  }
+  .topbar .right{margin-left:auto;display:flex;align-items:center;gap:9px}
+  .icon-btn{
+    width:30px;height:30px;border-radius:50%;background:var(--panel-2);border:1px solid var(--line);
+    color:var(--text-2);display:flex;align-items:center;justify-content:center;font-size:13px;transition:.15s;
+  }
+  .icon-btn:hover{background:var(--panel-3);color:#fff;border-color:#31313d}
+  .who{text-align:right;line-height:1.3}
+  .who b{font-size:12.5px;font-weight:500;color:var(--text)}
+  .who span{display:block;font-size:10.5px;color:var(--text-3)}
+  .avatar{
+    width:31px;height:31px;border-radius:50%;display:flex;align-items:center;justify-content:center;
+    font-size:11.5px;font-weight:600;color:#fff;
+    background:linear-gradient(145deg,#c084fc,#7c3aed);box-shadow:0 0 0 2px rgba(168,85,247,.16);
+  }
+  .content{padding:18px 20px 26px;overflow:auto;flex:1}
+
+  /* ============ 卡片 ============ */
+  .card{
+    background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);
+    padding:16px 17px;box-shadow:0 1px 0 rgba(255,255,255,.02) inset;
+  }
+  .card + .card{margin-top:13px}
+  .card h3{
+    margin:0 0 4px;font-size:12.5px;font-weight:600;color:var(--text);letter-spacing:-.05px;
+    display:flex;align-items:center;gap:8px;
+  }
+  .card h3:before{
+    content:"";width:3px;height:12px;border-radius:2px;background:linear-gradient(180deg,var(--violet-2),var(--violet-3));
+  }
+  .card .desc{color:var(--text-3);font-size:11.5px;margin-bottom:15px;line-height:1.6}
+  .row{display:flex;gap:13px}
+  .grow{flex:1;min-width:0}
+
+  /* ============ 表格 ============ */
+  table{width:100%;border-collapse:collapse;font-size:12.5px}
+  th{
+    background:transparent;color:var(--text-3);font-weight:500;text-align:left;
+    padding:8px 10px;border-bottom:1px solid var(--line);font-size:10.5px;
+    letter-spacing:.06em;text-transform:uppercase;white-space:nowrap;
+  }
+  td{padding:10px;border-bottom:1px solid var(--line-soft);vertical-align:middle;color:var(--text-2)}
+  td b,td strong{color:var(--text);font-weight:500}
+  tr:last-child td{border-bottom:0}
+  tr:hover td{background:#15151b}
+  .mono{font-family:"JetBrains Mono","Consolas","Courier New",monospace;font-size:11px;letter-spacing:-.1px}
+  .nowrap{white-space:nowrap}
+  .sub{font-size:10.5px;color:var(--text-3);margin-top:2px}
+  .clamp{max-width:280px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .tbl-fixed{table-layout:fixed}
+  .tbl-fixed td,.tbl-fixed th{overflow:hidden;text-overflow:ellipsis}
+  .muted{color:var(--text-3)}
+  .tag{
+    display:inline-block;padding:2px 8px;border-radius:6px;font-size:10.5px;
+    border:1px solid transparent;font-weight:500;line-height:1.55;
+  }
+  .t-blue{background:rgba(96,165,250,.13);color:#93c5fd;border-color:rgba(96,165,250,.24)}
+  .t-green{background:var(--green-dim);color:var(--green);border-color:rgba(74,222,128,.24)}
+  .t-amber{background:var(--amber-dim);color:var(--amber);border-color:rgba(251,191,36,.24)}
+  .t-red{background:var(--red-dim);color:var(--red);border-color:rgba(248,113,113,.24)}
+  .t-gray{background:#1e1e27;color:#9a9aa8;border-color:#2b2b37}
+  .t-purple{background:var(--violet-dim);color:var(--violet-2);border-color:rgba(168,85,247,.28)}
+  .overdue{color:var(--red);font-weight:500}
+
+  /* ============ KPI ============ */
+  .kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:11px}
+  .kpi{
+    background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);
+    padding:15px 15px 14px;position:relative;overflow:hidden;
+  }
+  .kpi:before{
+    content:"";position:absolute;left:0;top:0;width:100%;height:1px;
+    background:linear-gradient(90deg,transparent,rgba(168,85,247,.35),transparent);
+  }
+  .kpi .lbl{font-size:10.5px;color:var(--text-3);letter-spacing:.05em;text-transform:uppercase;font-weight:500}
+  .kpi .val{font-size:30px;font-weight:600;margin-top:9px;letter-spacing:-1px;line-height:1;color:#fff}
+  .kpi .sub{font-size:10.5px;color:var(--text-3);margin-top:8px;letter-spacing:.01em}
+  .kpi.b .val{color:#fff} .kpi.g .val{color:#fff} .kpi.a .val{color:#fff} .kpi.r .val{color:#fff}
+  .kpi.b .val:after,.kpi.g .val:after,.kpi.a .val:after,.kpi.r .val:after{
+    content:"";display:inline-block;width:5px;height:5px;border-radius:50%;margin-left:6px;vertical-align:6px;
+  }
+  .kpi.b .val:after{background:var(--violet);box-shadow:0 0 8px rgba(168,85,247,.9)}
+  .kpi.g .val:after{background:var(--green);box-shadow:0 0 8px rgba(74,222,128,.8)}
+  .kpi.a .val:after{background:var(--amber);box-shadow:0 0 8px rgba(251,191,36,.8)}
+  .kpi.r .val:after{background:var(--red);box-shadow:0 0 8px rgba(248,113,113,.8)}
+
+  /* ============ 详情 ============ */
+  .detail-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:13px;align-items:start}
+  .kv{display:grid;grid-template-columns:100px 1fr;gap:9px 10px;font-size:12.5px}
+  .kv .k{color:var(--text-3);font-size:11.5px}
+  .timeline{list-style:none;margin:8px 0 0;padding:0 0 0 13px;border-left:1px solid var(--line)}
+  .timeline li{position:relative;padding:0 0 15px 13px;font-size:11.5px;color:var(--text-2)}
+  .timeline li:before{
+    content:"";position:absolute;left:-5px;top:4px;width:8px;height:8px;border-radius:50%;
+    background:#3a3a48;border:2px solid var(--panel);
+  }
+  .timeline li.now:before{background:var(--violet);box-shadow:0 0 9px rgba(168,85,247,.85)}
+  .timeline .t{color:var(--text-3);font-size:10.5px;margin-top:2px}
+
+  /* AI 卡片 */
+  .ai-box{
+    border:1px solid rgba(168,85,247,.20);border-radius:11px;padding:14px;
+    background:linear-gradient(165deg,rgba(124,58,237,.10),rgba(18,18,23,.9) 55%);
+  }
+  .ai-head{display:flex;align-items:center;gap:8px;margin-bottom:10px}
+  .ai-head b{font-size:12.5px;color:#fff}
+  .ai-rec{font-size:15px;font-weight:600;color:#e9d5ff;margin:4px 0 9px;letter-spacing:-.1px}
+  .ai-meta{display:flex;gap:13px;flex-wrap:wrap;font-size:10.5px;color:var(--text-3);margin-bottom:10px}
+  .ai-list{margin:6px 0 0 15px;padding:0;font-size:11.5px;line-height:1.85;color:var(--text-2)}
+
+  /* ============ 提示 ============ */
+  .notice{border-radius:9px;padding:10px 12px;font-size:11.5px;margin:10px 0;border:1px solid;line-height:1.6}
+  .notice.warn{background:var(--amber-dim);border-color:rgba(251,191,36,.28);color:#fcd34d}
+  .notice.err{background:var(--red-dim);border-color:rgba(248,113,113,.28);color:#fca5a5}
+  .notice.ok{background:var(--green-dim);border-color:rgba(74,222,128,.26);color:#86efac}
+  pre{
+    background:#0d0d12;color:#c9c9d6;border:1px solid var(--line);border-radius:9px;
+    padding:12px;font-size:11px;line-height:1.65;overflow:auto;max-height:280px;margin:8px 0 0;
+    font-family:"JetBrains Mono","Consolas",monospace;
+  }
+  .actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+  .divider{height:1px;background:var(--line-soft);margin:15px 0}
+
+  /* ============ 图表 ============ */
+  .bars{
+    display:flex;align-items:flex-end;gap:8px;height:118px;padding:4px 2px 0;margin:4px 0 0;
+    border-bottom:1px solid var(--line);
+  }
+  .bar-wrap{flex:1;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:3px;min-width:0}
+  .bar{
+    width:100%;max-width:38px;border-radius:5px 5px 2px 2px;background:#3f3f4d;
+    transition:height .3s;box-shadow:0 0 14px rgba(168,85,247,.12);
+  }
+  .bar.ok{background:linear-gradient(180deg,#c084fc,#7c3aed)}
+  .bar.fb{background:linear-gradient(180deg,#fcd34d,#d97706);box-shadow:0 0 16px rgba(251,191,36,.3)}
+  .bar.fl{background:linear-gradient(180deg,#fca5a5,#dc2626);box-shadow:0 0 16px rgba(248,113,113,.28)}
+  .bar-num{font-size:9.5px;color:var(--text-3);font-variant-numeric:tabular-nums}
+  .bar-lbl{font-size:9.5px;color:#4f4f5c;white-space:nowrap;font-variant-numeric:tabular-nums}
+  .legend-row{display:flex;gap:15px;font-size:10.5px;color:var(--text-3);margin-top:9px;flex-wrap:wrap}
+  .legend-row i{display:inline-block;width:7px;height:7px;border-radius:2px;margin-right:5px}
+  .avg-line{position:absolute;left:0;right:0;border-top:1px dashed rgba(248,113,113,.75);z-index:2;pointer-events:none}
+  .avg-line span{
+    position:absolute;left:2px;top:-15px;font-size:9.5px;color:#fca5a5;
+    background:var(--panel);padding:0 4px;letter-spacing:.01em;
+  }
+  .sec-title{font-size:12px;font-weight:600;margin:0 0 8px;display:flex;align-items:center;gap:8px;color:var(--text)}
+  .sec-title .hint{font-weight:400;color:var(--text-3);font-size:10.5px}
+
+  /* ============ Toast ============ */
+  .toast{position:fixed;right:22px;bottom:22px;z-index:99;display:flex;flex-direction:column;gap:8px}
+  .toast div{
+    background:var(--panel-3);color:var(--text);padding:10px 14px;border-radius:9px;font-size:12.5px;
+    border:1px solid var(--line);box-shadow:0 14px 40px rgba(0,0,0,.6);max-width:420px;
+  }
+  .toast div.err{background:#2a1416;border-color:rgba(248,113,113,.35);color:#fca5a5}
+  .toast div.ok{background:#11261a;border-color:rgba(74,222,128,.32);color:#86efac}
+
+  /* ============ 弹窗 ============ */
+  .modal-mask{
+    position:fixed;inset:0;background:rgba(4,4,7,.72);backdrop-filter:blur(4px);
+    display:flex;align-items:center;justify-content:center;z-index:80;padding:20px;
+  }
+  .modal{
+    width:430px;max-width:100%;background:var(--panel);border:1px solid var(--line);
+    border-radius:15px;padding:20px;box-shadow:0 30px 80px rgba(0,0,0,.7);
+  }
+  .modal h3{margin:0 0 14px;font-size:14px;color:#fff;font-weight:600}
+  select,option{background:var(--panel-2);color:var(--text)}
+  .modal select,.modal textarea,.modal input{
+    width:100%;background:var(--panel-2);border:1px solid var(--line);border-radius:9px;
+    padding:9px 11px;font-size:12.5px;font-family:inherit;color:var(--text);outline:none;
+  }
+  .modal select:focus,.modal textarea:focus,.modal input:focus{border-color:rgba(168,85,247,.55);box-shadow:0 0 0 3px rgba(168,85,247,.13)}
+  .modal textarea{min-height:74px;resize:vertical}
+  .modal .foot{display:flex;justify-content:flex-end;gap:8px;margin-top:16px}
+
+  /* ============ 筛选 ============ */
+  .filters{display:flex;gap:7px;margin-bottom:12px;flex-wrap:wrap}
+  .chip{
+    font-size:11.5px;padding:5px 11px;border-radius:999px;border:1px solid var(--line);
+    background:var(--panel-2);color:var(--text-2);transition:.15s;
+  }
+  .chip:hover{border-color:#31313d;color:var(--text)}
+  .chip.on{background:rgba(168,85,247,.14);border-color:rgba(168,85,247,.38);color:var(--violet-2)}
+  .empty{padding:30px;text-align:center;color:var(--text-3);font-size:12px}
+  .foot-note{font-size:10.5px;color:#4f4f5c;margin-top:10px;line-height:1.75}
+
+  /* ============ 响应式 ============ */
+  @media (max-width:1180px){
+    .sidebar{width:64px;flex:0 0 64px;padding:14px 8px 12px}
+    .brand{justify-content:center;padding:4px 0 14px}
+    .brand-txt,.nav-label,.nav .txt{display:none}
+    .nav button{justify-content:center;padding:9px 0;position:relative}
+    .nav .badge-n{position:absolute;top:2px;right:6px;padding:0 4px;font-size:9px}
+    .kpis{grid-template-columns:repeat(2,1fr)}
+    .detail-grid{grid-template-columns:1fr}
+  }
+  @media (max-width:860px){
+    .shell{flex-direction:column}
+    .sidebar{
+      width:100%;flex:none;flex-direction:row;align-items:center;gap:6px;
+      padding:8px 10px;border-right:0;border-bottom:1px solid var(--line-soft);
+      overflow-x:auto;
+    }
+    .brand{padding:0 8px 0 0;flex:0 0 auto}
+    .brand-txt{display:none}
+    .nav-group{margin:0;flex:0 0 auto}
+    .nav{flex-direction:row;gap:4px}
+    .nav button{width:auto;padding:7px 10px;white-space:nowrap}
+    .nav .txt{display:inline;font-size:12px}
+    .nav .badge-n{position:static;margin-left:3px}
+    .topbar{height:auto;padding:10px 14px;flex-wrap:wrap;gap:8px}
+    .topbar .env{display:none}
+    .topbar .right{margin-left:auto}
+    .who{display:none}
+    .content{padding:14px}
+    .kpis{grid-template-columns:1fr 1fr;gap:9px}
+    .kpi .val{font-size:24px}
+    .login-card{flex-direction:column}
+    .login-left,.login-right{width:100%}
+    .login-left{border-right:0;border-bottom:1px solid var(--line-soft);padding:26px 24px}
+    .login-right{padding:26px 24px}
+    /* 窄屏表格改为横向滚动，避免列被压到换行 */
+    .card{overflow-x:auto}
+    .card table{min-width:880px}
+    table{font-size:11.5px}
+    th,td{padding:8px}
+  }
+  @media (max-width:520px){
+    .kpis{grid-template-columns:1fr}
+    .crumb{display:none}
+  }
+</style>
+</head>
+<body>
+
+<!-- 登录 -->
+<div class="login-wrap" id="loginView">
+  <div class="login-card">
+    <div class="login-left">
+      <h1>测试工程师候选人申请推进</h1>
+      <div class="sub">F4 · ATS 招聘单点模块生产级交付版 · v1.0</div>
+      <ul>
+        <li>3 类角色：招聘专员 / 面试官 / 系统管理员</li>
+        <li>服务端鉴权与对象范围，越权请求 403 且数据不变</li>
+        <li>关键操作与 AI 运行全程留痕，拒绝也记录</li>
+        <li>AI 异常自动降级，人工通道始终可用</li>
+        <li>重启不丢数据，支持备份与恢复核验</li>
+      </ul>
+      <div class="tag">演示环境 · 数据为虚构脱敏数据</div>
+    </div>
+    <div class="login-right">
+      <h2>登录</h2>
+      <p class="hint">角色由服务端会话决定，前端无法自行切换角色</p>
+      <div class="field"><label>账号</label><input id="username" placeholder="hr01 / iv01 / admin" autocomplete="off" /></div>
+      <div class="field"><label>密码</label><input id="password" type="password" placeholder="请输入密码" /></div>
+      <button class="btn" style="width:100%" onclick="doLogin()">登录</button>
+      <div class="err" id="loginErr"></div>
+      <div class="accounts">
+        <div class="acct" onclick="fill('hr01','hr123456')">招聘专员 hr01</div>
+        <div class="acct" onclick="fill('iv01','iv123456')">面试官 iv01</div>
+        <div class="acct" onclick="fill('admin','admin123456')">管理员 admin</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- 主应用 -->
+<div class="shell hidden" id="appView">
+  <aside class="sidebar">
+    <div class="brand">
+      <div class="dot">F4</div>
+      <div class="brand-txt"><b>招聘推进</b><span>ATS · 交付版</span></div>
+    </div>
+
+    <div class="nav-group">
+      <div class="nav-label">工作台</div>
+      <div class="nav" id="nav">
+        <button data-view="board" class="active" onclick="go('board')"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="7" height="7" rx="1.5"/><rect x="14" y="4" width="7" height="7" rx="1.5"/><rect x="3" y="13" width="7" height="7" rx="1.5"/><rect x="14" y="13" width="7" height="7" rx="1.5"/></svg><span class="txt">申请看板</span><span class="badge-n" id="navCount">0</span></button>
+      </div>
+    </div>
+
+    <div class="nav-group">
+      <div class="nav-label">审计与运行</div>
+      <div class="nav">
+        <button data-view="logs" onclick="go('logs')"><svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h10"/></svg><span class="txt">操作日志</span></button>
+        <button data-view="runs" onclick="go('runs')"><svg viewBox="0 0 24 24"><rect x="4" y="7" width="16" height="12" rx="3"/><path d="M12 3v4M9 13h.01M15 13h.01"/></svg><span class="txt">AI 运行记录</span></button>
+        <button data-view="metrics" onclick="go('metrics')"><svg viewBox="0 0 24 24"><path d="M4 19V9M10 19V5M16 19v-6M22 19H2"/></svg><span class="txt">运行指标</span></button>
+      </div>
+    </div>
+
+    <div class="nav-group">
+      <div class="nav-label">系统</div>
+      <div class="nav">
+        <button data-view="admin" onclick="go('admin')"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.6 1.6 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.6 1.6 0 0 0-2.7 1.1V21a2 2 0 1 1-4 0v-.1A1.6 1.6 0 0 0 7 19.4l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1A1.6 1.6 0 0 0 3 14H3a2 2 0 1 1 0-4h.1A1.6 1.6 0 0 0 4.6 7L4.5 7a2 2 0 1 1 2.8-2.8l.1.1A1.6 1.6 0 0 0 10 3V3a2 2 0 1 1 4 0v.1A1.6 1.6 0 0 0 16.7 4.5l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.6 1.6 0 0 0 1.1 2.7H21a2 2 0 1 1 0 4h-.1a1.6 1.6 0 0 0-1.5 1z"/></svg><span class="txt">系统管理</span></button>
+      </div>
+    </div>
+  </aside>
+  <div class="main">
+    <div class="topbar">
+      <div class="tb-left">
+        <div class="crumb"><i></i>ATS 招聘单点模块 · 生产级交付</div>
+        <h2 id="pageTitle">申请看板</h2>
+      </div>
+      <span class="env">生产级加固演示</span>
+      <div class="right">
+        <button class="icon-btn" onclick="location.reload()" title="刷新页面">&#8635;</button>
+        <button class="icon-btn" onclick="go('logs')" title="查看操作日志">&#128269;</button>
+        <div class="who"><b id="userName"></b><span id="userRole"></span></div>
+        <div class="avatar" id="avatar">小</div>
+        <button class="btn ghost small" onclick="doLogout()">退出</button>
+      </div>
+    </div>
+    <div class="content" id="content"></div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+(function(){
+  let ME = null, CURRENT = 'board', DETAIL_ID = null;
+  const $ = (id) => document.getElementById(id);
+  const NAMES = {U001:'小青', U002:'王工', U003:'陈工'};
+  const who = (id) => NAMES[id] || id || '-';
+  const ROLE_NAMES = {HR:'招聘专员', INTERVIEWER:'面试官', ADMIN:'系统管理员'};
+  const roleName = (r) => ROLE_NAMES[r] || r || '-';
+  // 列表型字段的统一兜底：后端已做归一化，但历史数据/人工改库仍可能是字符串或对象，
+  // 直接 .map 会抛 TypeError 让详情页整页白屏，这里退化为单元素数组。
+  const arrOf = (v) => Array.isArray(v) ? v.filter(x => x !== null && x !== undefined && String(x).trim() !== '')
+    : (v === null || v === undefined || String(v).trim() === '' ? [] : [v]);
+  // 状态/来源/故障模式的中文映射只保留一份：详情页、运行记录页、管理页共用，避免各处文案漂移
+  const STATUS_TAG = {SUCCESS:'<span class="tag t-green">成功</span>', FALLBACK:'<span class="tag t-amber">降级</span>', FAILED:'<span class="tag t-red">失败</span>'};
+  const statusTag = (s) => STATUS_TAG[s] || STATUS_TAG.FAILED;
+  const SOURCE_LABEL = {real:'真实模型', mock:'本地规则(Mock)', fault_injected:'故障注入'};
+  const sourceLabel = (s) => SOURCE_LABEL[s] || s || '-';
+  const FAULT_LABEL = {none:'关闭（正常调用）', fail:'接口失败 502', timeout:'响应超时', badjson:'返回非 JSON', missing:'字段缺失'};
+  const esc = (s) => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+  async function api(path, opt){
+    opt = opt || {};
+    opt.headers = Object.assign({'Content-Type':'application/json'}, opt.headers || {});
+    opt.credentials = 'same-origin';
+    const res = await fetch(path, opt);
+    let data = {};
+    try{ data = await res.json(); }catch(e){}
+    if(res.status === 401 && path.indexOf('/api/login') < 0){ showLogin(); throw new Error('未登录'); }
+    if(!res.ok){ const e = new Error(data.message || ('请求失败 ' + res.status)); e.status = res.status; e.data = data; throw e; }
+    return data;
+  }
+  function toast(msg, type){
+    const d = document.createElement('div');
+    d.className = type || '';
+    d.textContent = msg;
+    $('toast').appendChild(d);
+    setTimeout(()=>d.remove(), 4200);
+  }
+  function fill(u,p){ $('username').value=u; $('password').value=p; }
+
+  async function doLogin(){
+    $('loginErr').textContent = '';
+    try{
+      await api('/api/login', {method:'POST', body: JSON.stringify({username:$('username').value.trim(), password:$('password').value})});
+      await boot();
+    }catch(e){ $('loginErr').textContent = e.message; }
+  }
+  async function doLogout(){
+    try{ await api('/api/logout', {method:'POST', body:'{}'}); }catch(e){}
+    showLogin();
+  }
+  function showLogin(){
+    // 退出/401 时清空详情、日志、指标等敏感 DOM：只隐藏 appView 的话，
+    // 上一会话的简历与日志仍能从开发者工具里读到
+    const c = $('content'); if (c) c.innerHTML = '';
+    document.querySelectorAll('.modal-mask').forEach(x => x.remove());
+    ME = null; DETAIL_ID = null; CURRENT = 'board';
+    $('appView').classList.add('hidden');
+    $('loginView').classList.remove('hidden');
+    $('password').value = '';
+  }
+  async function boot(){
+    const me = await api('/api/me');
+    ME = me.user;
+    $('loginView').classList.add('hidden');
+    $('appView').classList.remove('hidden');
+    $('userName').textContent = ME.name;
+    $('userRole').textContent = ME.title || roleName(ME.role);
+    $('avatar').textContent = ME.name.slice(0,1);
+    // 侧栏底部品牌卡已移除，这里做空值保护：避免 DOM 变更后 boot() 抛错中断登录流程
+    const sideUser = $('sideUser');
+    if (sideUser) sideUser.textContent = '当前登录：' + ME.name;
+    try{ const list = await api('/api/applications'); $('navCount').textContent = list.visible; }catch(e){}
+    // 导航按角色裁剪：不显示无权访问的入口，避免「点进去一片空白」
+    // 注意：必须同时写回 ''，否则同一页面里切换账号（退出→登录，不刷新）会残留上一角色写入的
+    // display:none，导致新角色看不到本该可见的菜单，直到刷新重建 DOM 才恢复。
+    const NAV_ALLOW = {logs:['HR','ADMIN'], runs:['HR','ADMIN'], metrics:['HR','ADMIN'], admin:['ADMIN']};
+    document.querySelectorAll('.sidebar [data-view]').forEach(b => {
+      const allow = NAV_ALLOW[b.dataset.view];
+      b.style.display = (allow && allow.indexOf(ME.role) < 0) ? 'none' : '';
+    });
+    // 分组内没有任何可见项时，整组（含分组标题）一起隐藏，避免侧栏出现空标题
+    document.querySelectorAll('.sidebar .nav-group').forEach(grp => {
+      const anyVisible = [...grp.querySelectorAll('button')].some(b => b.style.display !== 'none');
+      grp.style.display = anyVisible ? '' : 'none';
+    });
+    const hash = (location.hash || '').replace('#','');
+    const openId = new URLSearchParams(location.search).get('open');
+    if(openId){
+      CURRENT = 'detail';
+      $('pageTitle').textContent = '申请详情';
+      openDetail(openId);
+    } else {
+      go(TITLES[hash] ? hash : 'board');
+    }
+  }
+
+  const TITLES = {board:'申请看板', logs:'操作日志', runs:'AI 运行记录', metrics:'运行指标', admin:'系统管理'};
+  // 统一兜住渲染异常：403 给出可读提示，避免整页空白
+  async function renderOrDeny(fn){
+    try{ await fn(); }
+    catch(e){
+      if(e.status === 403){
+        $('content').innerHTML = '<div class="card"><h3>无权查看</h3><div class="desc">' +
+          '当前角色（' + esc(roleName(ME.role)) + '）没有该页面的查看权限。' +
+          '如确实需要，请改用招聘专员或系统管理员账号登录。</div></div>';
+      } else {
+        toast(e.message || '页面加载失败', 'err');
+        $('content').innerHTML = '<div class="card"><h3>加载失败</h3><div class="desc">' + esc(e.message || '') + '</div></div>';
+      }
+    }
+  }
+
+  function go(view){
+    CURRENT = view;
+    if(location.hash !== '#' + view){ try{ history.replaceState(null, '', '#' + view); }catch(e){} }
+    document.querySelectorAll('.sidebar [data-view]').forEach(b=>b.classList.toggle('active', b.dataset.view === view));
+    $('pageTitle').textContent = TITLES[view] || '';
+    if(view === 'board') renderOrDeny(renderBoard);
+    if(view === 'logs') renderOrDeny(renderLogs);
+    if(view === 'runs') renderOrDeny(renderRuns);
+    if(view === 'metrics') renderOrDeny(renderMetrics);
+    if(view === 'admin') renderOrDeny(renderAdmin);
+  }
+
+  function stageTag(s){
+    const map = {'简历待处理':'t-gray','简历筛选':'t-blue','技术初筛':'t-purple','面试安排':'t-amber','人工评估':'t-amber','已录用':'t-green','已淘汰':'t-red'};
+    return '<span class="tag ' + (map[s]||'t-gray') + '">' + esc(s) + '</span>';
+  }
+
+  async function renderBoard(){
+    const data = await api('/api/applications');
+    if(CURRENT !== 'board') return;
+    $('navCount').textContent = data.visible;
+    let rows = data.items.map(a => {
+      const over = a.slaWorkdays && a.stayWorkdays > a.slaWorkdays;
+      return '<tr onclick="openDetail(\'' + a.id + '\')" style="cursor:pointer">' +
+        '<td class="mono">' + esc(a.id) + '</td>' +
+        '<td><b>' + esc(a.candidateName) + '</b><div class="muted" style="font-size:11px">' + esc(a.phone) + '</div></td>' +
+        '<td>' + stageTag(a.currentStage) + '</td>' +
+        '<td>' + esc(a.owner || '-') + '</td>' +
+        '<td class="' + (over ? 'overdue' : '') + '">' + a.stayWorkdays + ' 个工作日' + (over ? ' · 超期' : '') + '</td>' +
+        '<td>' + esc(a.evalResult || '—') + '</td>' +
+        '<td class="muted">' + fmt(a.updatedAt) + '</td>' +
+        '<td><button class="btn ghost small" onclick="event.stopPropagation();openDetail(\'' + a.id + '\')">详情</button></td></tr>';
+    }).join('');
+    const note = ME.role === 'INTERVIEWER'
+      ? '当前角色为面试官：仅可见分配给你负责的 ' + data.visible + ' 条申请，联系方式与简历已按最小可见原则处理。'
+      : (ME.role === 'HR'
+          ? '当前角色为招聘专员：可见全部 ' + (data.total || data.visible) + ' 条申请。点击任意行查看详情与 AI 建议。'
+          : '当前角色为' + roleName(ME.role) + '：本模块不向该角色开放候选人材料，仅可查看运行与审计数据。');
+    $('content').innerHTML =
+      '<div class="card"><div style="display:flex;align-items:flex-start;justify-content:space-between;gap:12px">' +
+      '<div><h3>测试工程师 · 候选人申请看板</h3><div class="desc">' + note + '</div></div>' +
+      (ME.role === 'HR' ? '<button class="btn" onclick="openCreate()">+ 新增候选人</button>' : '') +
+      '</div>' +
+      '<table><thead><tr><th>申请编号</th><th>候选人</th><th>当前阶段</th><th>当前负责人</th><th>阶段停留</th><th>评估结果</th><th>最近更新</th><th></th></tr></thead><tbody>' +
+      (rows || '<tr><td colspan="8" class="empty">暂无可查看的申请</td></tr>') + '</tbody></table>' +
+      '<div class="foot-note">阶段停留按工作日计算（周六、周日不计入）；超过阶段时限标红。数据来源：applications + stage_history。</div></div>';
+  }
+
+  // 新增候选人：列表数据必须有录入入口，否则看板只是种子数据的展示页
+  function openCreate(){
+    const m = document.createElement('div');
+    m.className = 'modal-mask';
+    m.innerHTML = '<div class="modal"><h3>新增候选人</h3>' +
+      '<div class="muted" style="font-size:12px;margin-bottom:12px">提交后进入看板，初始阶段为「简历待处理」；本次新增会写一条 CREATE 审计日志。</div>' +
+      '<div class="muted" style="font-size:11px;margin-bottom:3px">姓名 *</div>' +
+      '<input id="cName" maxlength="20" placeholder="最多 20 字">' +
+      '<div style="height:8px"></div><div class="muted" style="font-size:11px;margin-bottom:3px">手机号 *</div>' +
+      '<input id="cPhone" maxlength="11" placeholder="11 位，13–19 开头" inputmode="numeric">' +
+      '<div style="height:8px"></div><div class="muted" style="font-size:11px;margin-bottom:3px">邮箱</div>' +
+      '<input id="cEmail" placeholder="选填">' +
+      '<div style="height:8px"></div><div class="muted" style="font-size:11px;margin-bottom:3px">身份证号</div>' +
+      '<input id="cIdCard" maxlength="18" placeholder="选填，18 位，仅 HR 可见完整值">' +
+      '<div style="height:8px"></div><div class="muted" style="font-size:11px;margin-bottom:3px">简历摘要 *</div>' +
+      '<textarea id="cResume" maxlength="2000" placeholder="10–2000 字，AI 依据这段给建议"></textarea>' +
+      '<div style="height:8px"></div><div class="muted" style="font-size:11px;margin-bottom:3px">备注</div>' +
+      '<textarea id="cNotes" maxlength="200" placeholder="选填，最多 200 字"></textarea>' +
+      '<div class="foot"><button class="btn ghost" onclick="this.closest(\'.modal-mask\').remove()">取消</button>' +
+      '<button class="btn" onclick="createApp(this)">确认新增</button></div></div>';
+    document.body.appendChild(m);
+    const first = document.getElementById('cName');
+    if (first) first.focus();
+  }
+  async function createApp(btn){
+    btn.disabled = true;
+    try{
+      const body = {
+        candidateName: (document.getElementById('cName')||{}).value || '',
+        phone: (document.getElementById('cPhone')||{}).value || '',
+        email: (document.getElementById('cEmail')||{}).value || '',
+        idCard: (document.getElementById('cIdCard')||{}).value || '',
+        resumeSummary: (document.getElementById('cResume')||{}).value || '',
+        notes: (document.getElementById('cNotes')||{}).value || ''
+      };
+      const r = await api('/api/applications', {method:'POST', body: JSON.stringify(body)});
+      toast(r.message, 'ok');
+      document.querySelectorAll('.modal-mask').forEach(x=>x.remove());
+      renderBoard();
+    }catch(e){ toast(e.message, 'err'); btn.disabled = false; }
+  }
+
+  function changeText(x){
+    const pick = (v) => {
+      if(!v) return '';
+      try{
+        const o = JSON.parse(v);
+        return o.stage || o.decision || o.mode || o.file || (o.aiRunId ? 'AI运行 ' + String(o.aiRunId).slice(-4) : '') || '';
+      }catch(e){ return String(v); }
+    };
+    const a = pick(x.before_value), b = pick(x.after_value);
+    if(!a && !b) return '—';
+    return (a || '—') + ' → ' + (b || '—');
+  }
+  function fmt(ms){
+    if(!ms) return '—';
+    const d = new Date(ms), p = n => String(n).padStart(2,'0');
+    return d.getFullYear() + '-' + p(d.getMonth()+1) + '-' + p(d.getDate()) + ' ' + p(d.getHours()) + ':' + p(d.getMinutes());
+  }
+
+  // 复核记录展示：意见 + 人工修改结果 + 与 AI 结果的差异摘要
+  function reviewLine(v){
+    let out = esc(v.decision === 'ADOPT' ? '采纳' : '不采纳') + '（' + esc(who(v.operator_id)) + '）：' + esc(v.comment || '无意见');
+    if(v.edited_result){
+      out += '<br><span class="muted">人工修改：</span>' + esc(v.edited_result);
+      let d = {};
+      try{ d = JSON.parse(v.edited_diff || '{}'); }catch(e){ d = {}; }
+      if(d && d.changed){
+        out += ' <span class="muted">（与 AI 结果差异 +' + d.added + ' / −' + d.removed + ' 字，相似度 ' + Math.round((d.ratio || 0) * 100) + '%）</span>';
+      }
+    }
+    return out;
+  }
+
+  async function openDetail(id){
+    DETAIL_ID = id; CURRENT = 'detail';
+    const pt = document.getElementById('pageTitle');
+    if (pt) pt.textContent = '申请详情';
+    const d = await api('/api/applications/' + id);
+    const a = d.application, p = d.permissions;
+    const stages = d.stageOrder.filter(s => s !== '已淘汰');
+    const curIdx = stages.indexOf(a.currentStage);
+    const steps = stages.map((s,i) => {
+      const cls = i < curIdx ? 'done' : (i === curIdx ? 'now' : '');
+      return '<li class="' + cls + '"><b>' + esc(s) + '</b>' + (i === curIdx ? ' <span class="tag t-blue">当前</span>' : '') + '</li>';
+    }).join('');
+    const hist = d.history.map(h => '<li class="' + (h.id === d.history[d.history.length-1].id ? 'now' : '') + '"><b>' + esc(h.action) + '</b> → ' + esc(h.stage) +
+      '<div class="t">' + fmt(h.created_at) + ' · ' + esc(who(h.operator_id)) + ' · ' + esc(roleName(h.operator_role)) + (h.note ? ' · ' + esc(h.note) : '') + '</div></li>').join('');
+    const latest = d.aiRuns[0] || null;
+    let aiHtml = '<div class="ai-box"><div class="ai-head"><b>AI 推进建议</b><span class="tag t-gray">Workflow · N1-N7</span></div>' +
+      '<div class="muted" style="font-size:12px">尚未运行。AI 仅提供建议，不会自动修改阶段或作出录用/淘汰决定。</div>' +
+      '<div class="actions"><button class="btn" ' + (p.canRunAi ? '' : 'disabled title="当前角色无触发权限"') + ' onclick="runAI(\'' + a.id + '\')">运行 AI 分析</button></div></div>';
+    if(latest){
+      const r = latest;
+      let out = {};
+      try{ out = JSON.parse(r.output_result || '{}'); }catch(e){}
+      const badge = statusTag(r.run_status);
+      const reviewed = d.reviews.filter(x => x.ai_run_id === r.ai_run_id);
+      const myReview = reviewed.some(x => x.operator_id === ME.id);
+      // 无有效输出时不允许复核：把「无 AI 建议可采纳」和「人工已处理」分开表达
+      const hasOut = !!(r.output_result && String(r.output_result).trim());
+      aiHtml = '<div class="ai-box"><div class="ai-head"><b>AI 推进建议</b>' + badge +
+        '<span class="tag t-gray">' + esc(sourceLabel(r.source)) + '</span><span class="muted" style="font-size:11px">' + esc(r.ai_run_id) + '</span></div>' +
+        (r.run_status === 'FALLBACK' ? '<div class="notice warn">AI 分析未正常完成（' + esc(r.error_type) + '：' + esc(r.error_message || '') + '），以下为本地规则降级建议，仅供参考；业务可继续人工处理，原有正确结果未被覆盖。</div>'
+          : (r.run_status === 'FAILED' ? '<div class="notice err">AI 分析失败（' + esc(r.error_type) + '：' + esc(r.error_message || '') + '），本次没有生成任何建议；可重试，或直接走人工流程。</div>' : '')) +
+        '<div class="ai-rec">' + esc(out.recommendation || '（无建议）') + '</div>' +
+        '<div class="ai-meta"><span>阶段：' + esc(a.currentStage) + '</span><span>停留：' + a.stayWorkdays + ' 工作日</span>' +
+        '<span>耗时：' + r.latency_ms + ' ms</span><span>Prompt：' + esc(r.prompt_version) + '</span>' +
+        '<span>需人工复核：' + (r.need_human_review ? '是' : '否') + '</span>' +
+        (r.output_type ? '<span>输出类型：' + esc(r.output_type) + '</span>' : '') +
+        (r.issue_type && r.issue_type !== 'NONE' ? '<span>问题类型：' + esc(r.issue_type) + '</span>' : '') + '</div>' +
+        '<div class="muted" style="font-size:11px;margin:-4px 0 8px">注：以上为运行时快照，申请阶段在运行后可能已变化，历史记录不随业务数据改写。</div>' +
+        '<div style="font-size:12px;line-height:1.8"><b>理由：</b>' + esc(out.reason || '') + '</div>' +
+        (arrOf(out.evidence).length ? '<div style="font-size:12px;margin-top:6px"><b>依据：</b><ul class="ai-list">' + arrOf(out.evidence).map(x=>'<li>'+esc(x)+'</li>').join('') + '</ul></div>' : '') +
+        (arrOf(out.risks).length ? '<div style="font-size:12px;margin-top:4px"><b>风险：</b><ul class="ai-list">' + arrOf(out.risks).map(x=>'<li>'+esc(x)+'</li>').join('') + '</ul></div>' : '') +
+        (arrOf(out.missingInformation).length ? '<div style="font-size:12px;margin-top:4px"><b>缺失信息：</b>' + arrOf(out.missingInformation).map(esc).join('、') + '</div>' : '') +
+        '<div style="font-size:12px;margin-top:6px"><b>下一步：</b>' + esc(out.nextStep || '—') + '</div>' +
+        '<div class="divider"></div>' +
+        (reviewed.length ? '<div class="notice ok">已复核：' + reviewed.map(reviewLine).join('<br>') + '</div>' : '') +
+        (myReview ? '<div class="muted" style="font-size:12px">你已复核过本次运行；其他人的意见见上方。</div>'
+          : (!hasOut ? '<div class="notice err">本次运行没有可采纳的 AI 建议（无有效输出）。这不是「不采纳」，请直接按人工流程处理业务，本节无需复核。</div>'
+          : '<div class="muted" style="font-size:12px;margin-bottom:8px">人工复核（不覆盖 AI 原始输出，单独留痕）</div>' +
+            '<div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:8px"><input id="rvComment" placeholder="不采纳时必须填写原因；采纳可选填" style="flex:1;min-width:220px;border:1px solid var(--line);border-radius:8px;padding:8px;font-size:12px" /></div>' +
+            '<div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:8px"><input id="rvEdited" placeholder="可选：人工修改后的建议（单独保存，并显示与 AI 结果的差异）" style="flex:1;min-width:220px;border:1px solid var(--line);border-radius:8px;padding:8px;font-size:12px" /></div>' +
+            '<div style="display:flex;gap:8px;flex-wrap:wrap">' +
+            '<button class="btn small" ' + (p.canReview ? '' : 'disabled') + ' onclick="review(\'' + r.ai_run_id + '\',\'ADOPT\')">采纳</button>' +
+            '<button class="btn small ghost" ' + (p.canReview ? '' : 'disabled') + ' onclick="review(\'' + r.ai_run_id + '\',\'REJECT\')">不采纳</button></div>')) +
+        (r.run_status !== 'SUCCESS' && d.latestSuccess ? '<div class="muted" style="font-size:11px;margin-top:6px">最近一次成功建议：' + esc(d.latestSuccess.ai_run_id) + '（历史结果未被本次运行覆盖）</div>' : '') +
+        '<div class="actions"><button class="btn ghost small" ' + (p.canRunAi ? '' : 'disabled') + ' onclick="runAI(\'' + a.id + '\')">重新运行</button>' +
+        '<span class="muted" style="font-size:11px;align-self:center">运行记录见「AI 运行记录」，每次重试新增一条，不覆盖历史</span></div></div>';
+    }
+    // 迟到的详情响应不能覆盖用户已经切走的页面：
+    // 只看 DETAIL_ID 不够——go('board') 不会改 DETAIL_ID，AI 运行 30s 后回来仍会把详情盖回看板
+    if(DETAIL_ID !== id || CURRENT !== 'detail') return;
+    const nextIdx = stages.indexOf(a.currentStage) + 1;
+    const nextStage = nextIdx > 0 && nextIdx < stages.length ? stages[nextIdx] : null;
+    $('content').innerHTML =
+      '<div style="margin-bottom:12px"><button class="btn ghost small" onclick="go(\'board\')">← 返回看板</button></div>' +
+      '<div class="detail-grid"><div>' +
+        '<div class="card"><h3>' + esc(a.candidateName) + ' <span class="mono muted" style="font-weight:400">' + esc(a.id) + '</span></h3>' +
+        '<div class="desc">' + esc(a.currentStage) + ' · 负责人 ' + esc(a.owner || '-') + ' · 最近更新 ' + fmt(a.updatedAt) + '</div>' +
+        '<div class="kv">' +
+          '<div class="k">联系电话</div><div>' + esc(a.phone) + (ME.role !== 'HR' ? ' <span class="tag t-gray">已脱敏</span>' : '') + '</div>' +
+          '<div class="k">邮箱</div><div>' + esc(a.email) + '</div>' +
+          '<div class="k">身份证号</div><div>' + esc(a.idCard || '—') + (ME.role !== 'HR' && a.idCard ? ' <span class="tag t-gray">已打码</span>' : '') + '</div>' +
+          '<div class="k">投递职位</div><div>测试工程师（J001）· 质量保障部 · 中级</div>' +
+          '<div class="k">已有评估</div><div>' + esc(a.evalResult || '—') + '</div>' +
+          '<div class="k">沟通备注</div><div>' + esc(a.notes || '—') + '</div>' +
+          '<div class="k">简历摘要</div><div style="line-height:1.7">' + esc(a.resumeSummary) + '</div>' +
+          (a.rejectReason ? '<div class="k">淘汰原因</div><div>' + esc(a.rejectReason) + '</div>' : '') +
+        '</div>' +
+        '<div class="divider"></div>' +
+        '<div class="sec-title">阶段推进 <span class="hint">只能推进到下一个阶段，跳阶会被服务端拒绝</span></div>' +
+        '<ul class="timeline" style="border:0;padding-left:0">' + steps + '</ul>' +
+        '<div class="actions">' +
+          '<button class="btn" ' + ((p.canAdvance && nextStage) ? '' : 'disabled title="无权限或已终态"') + ' onclick="openAdvance(\'' + a.id + '\',\'' + (nextStage||'') + '\')">推进到「' + (nextStage || '—') + '」</button>' +
+          '<button class="btn danger" ' + (p.canReject ? '' : 'disabled') + ' onclick="openReject(\'' + a.id + '\')">淘汰申请</button>' +
+          (ME.role !== 'HR' ? '<span class="muted" style="font-size:11px;align-self:center">当前角色仅可查看，服务端同样会拒绝越权请求</span>' : '') +
+        '</div></div>' +
+        (p.canEvaluate ? '<div class="card" style="margin-top:14px"><h3>面试评估</h3>' +
+          '<div class="desc">仅本人负责的申请可提交；提交后写入「已有评估」，并留一条 EVALUATE 日志（可追溯、可覆盖但历史留痕）</div>' +
+          '<textarea id="evalText" maxlength="500" placeholder="技术判断、项目深度、风险点（5–500 字）" style="width:100%;min-height:74px;background:var(--panel-2);border:1px solid var(--line);border-radius:9px;padding:9px 11px;font-size:12.5px;color:var(--text);outline:none">' + esc(a.evalResult || '') + '</textarea>' +
+          '<div class="actions"><button class="btn" onclick="submitEval(\'' + a.id + '\',this)">提交评估</button>' +
+          '<span class="muted" style="font-size:11px;align-self:center">不改变阶段与负责人；HR 可在「已有评估」看到结果</span></div></div>' : '') +
+        '<div class="card"><h3>阶段历史</h3><div class="desc">记录每次阶段变更的操作人、角色与时间</div><ul class="timeline">' + (hist || '<li>暂无记录</li>') + '</ul></div>' +
+      '</div><div>' + aiHtml +
+        '<div class="card" style="margin-top:14px"><h3>本次申请相关记录</h3><div class="desc">操作日志与 AI 运行均按对象 ID 关联，可追溯到人</div>' +
+        '<div style="font-size:12px;line-height:1.9">AI 运行次数：<b>' + (d.aiRunTotal || d.aiRuns.length) + '</b><br>人工复核记录：<b>' + d.reviews.length + '</b><br>' +
+        '最近一次成功建议：<b>' + (d.latestSuccess ? esc(d.latestSuccess.ai_run_id) : '无') + '</b></div></div>' +
+      '</div></div>';
+  }
+
+  function openAdvance(id, toStage){
+    const m = document.createElement('div');
+    m.className = 'modal-mask';
+    m.innerHTML = '<div class="modal"><h3>推进申请阶段</h3>' +
+      '<div class="muted" style="font-size:12px;margin-bottom:10px">目标阶段：<b>' + esc(toStage) + '</b>（服务端会校验状态机与权限）</div>' +
+      '<textarea id="advNote" placeholder="推进备注（可选）"></textarea>' +
+      '<div class="foot"><button class="btn ghost" onclick="this.closest(\'.modal-mask\').remove()">取消</button>' +
+      '<button class="btn" onclick="advance(\'' + id + '\',\'' + toStage + '\',this)">确认推进</button></div></div>';
+    document.body.appendChild(m);
+  }
+  async function advance(id, toStage, btn){
+    btn.disabled = true;
+    try{
+      const note = (document.getElementById('advNote')||{}).value || '';
+      const r = await api('/api/applications/' + id + '/stage', {method:'POST', body: JSON.stringify({toStage, note})});
+      toast(r.message, 'ok');
+      document.querySelectorAll('.modal-mask').forEach(x=>x.remove());
+      openDetail(id);
+    }catch(e){ toast(e.message, 'err'); btn.disabled = false; }
+  }
+  function openReject(id){
+    const m = document.createElement('div');
+    m.className = 'modal-mask';
+    m.innerHTML = '<div class="modal"><h3>淘汰申请</h3>' +
+      '<div class="muted" style="font-size:12px;margin-bottom:10px">淘汰原因会写入申请记录与操作日志，至少 4 个字</div>' +
+      '<select id="rejCode"><option>经验不符</option><option>技能不匹配</option><option>岗位已招满</option><option>候选人放弃</option><option>其他</option></select>' +
+      '<div style="height:8px"></div><textarea id="rejReason" placeholder="补充说明（必填）"></textarea>' +
+      '<div class="foot"><button class="btn ghost" onclick="this.closest(\'.modal-mask\').remove()">取消</button>' +
+      '<button class="btn danger" onclick="doReject(\'' + id + '\',this)">确认淘汰</button></div></div>';
+    document.body.appendChild(m);
+  }
+  async function doReject(id, btn){
+    btn.disabled = true;
+    try{
+      const code = document.getElementById('rejCode').value;
+      const reason = document.getElementById('rejReason').value;
+      const r = await api('/api/applications/' + id + '/reject', {method:'POST', body: JSON.stringify({reasonCode:code, reason})});
+      toast(r.message, 'ok');
+      document.querySelectorAll('.modal-mask').forEach(x=>x.remove());
+      openDetail(id);
+    }catch(e){ toast(e.message, 'err'); btn.disabled = false; }
+  }
+  async function submitEval(id, btn){
+    btn.disabled = true;
+    try{
+      const comment = (document.getElementById('evalText')||{}).value || '';
+      const r = await api('/api/applications/' + id + '/evaluate', {method:'POST', body: JSON.stringify({comment})});
+      toast(r.message, 'ok');
+      openDetail(id);
+    }catch(e){ toast(e.message, 'err'); btn.disabled = false; }
+  }
+
+  async function runAI(id){
+    try{
+      toast('AI 分析中…');
+      const r = await api('/api/applications/' + id + '/ai-run', {method:'POST', body:'{}'});
+      toast(r.message, r.run.status === 'SUCCESS' ? 'ok' : 'err');
+      openDetail(id);
+    }catch(e){ toast(e.message, 'err'); }
+  }
+  async function review(runId, decision){
+    try{
+      const comment = (document.getElementById('rvComment')||{}).value || '';
+      const editedResult = (document.getElementById('rvEdited')||{}).value || '';
+      const r = await api('/api/ai-runs/' + runId + '/review',
+        {method:'POST', body: JSON.stringify({decision, comment, editedResult})});
+      toast(r.message, 'ok');
+      openDetail(DETAIL_ID);
+    }catch(e){ toast(e.message, 'err'); }
+  }
+
+  let LOGS_SHOW_VIEW = false;
+  function toggleViewLogs(){ LOGS_SHOW_VIEW = !LOGS_SHOW_VIEW; renderOrDeny(renderLogs); }
+
+  async function renderLogs(){
+    const d = await api('/api/logs?type=op&limit=100' + (LOGS_SHOW_VIEW ? '' : '&exclude=VIEW'));
+    const rows = d.items.map(x => {
+      const res = x.result === 'SUCCESS' ? '<span class="tag t-green">成功</span>' :
+        (x.result === 'DENIED' ? '<span class="tag t-red">拒绝</span>' : '<span class="tag t-amber">失败</span>');
+      const change = changeText(x);
+      return '<tr><td class="mono nowrap">' + esc(x.log_id) + '</td>' +
+        '<td class="nowrap">' + fmt(x.created_at) + '</td>' +
+        '<td class="nowrap">' + esc(who(x.operator_id)) + '<div class="sub">' + esc(roleName(x.operator_role)) + '</div></td>' +
+        '<td class="mono nowrap">' + esc(x.target_id) + '<div class="sub">' + esc(x.action) + '</div></td>' +
+        '<td class="mono"><div class="clamp" title="' + esc(change) + '">' + esc(change) + '</div></td>' +
+        '<td class="nowrap">' + res + '<div class="sub" style="white-space:normal;max-width:130px;line-height:1.35" title="' + esc(x.reason||'') + '">' + esc(x.reason || '') + '</div></td></tr>';
+    }).join('');
+    $('content').innerHTML = '<div class="card"><h3>关键操作日志（op_logs）<button class="btn ghost small" style="float:right" onclick="toggleViewLogs()">' + (LOGS_SHOW_VIEW ? '只看业务操作' : '显示查看记录') + '</button></h3>' +
+      '<div class="desc">记录谁、何时、对哪个对象、做了什么、前后值、结果。拒绝与失败同样入库；日志中手机号、邮箱已脱敏。默认隐藏 VIEW（浏览）记录，需要追溯「AI 建议被谁看过」时切换到「显示查看记录」。</div>' +
+      '<table class="tbl-fixed"><thead><tr><th style="width:162px">logId</th><th style="width:142px">时间</th><th style="width:72px">操作人</th><th style="width:126px">对象 / 动作</th><th>变更摘要</th><th style="width:140px">结果</th></tr></thead><tbody>' +
+      (rows || '<tr><td colspan="6" class="empty">暂无日志</td></tr>') + '</tbody></table>' +
+      '<div class="foot-note">拒绝记录（红色）用于权限审计；失败记录（黄色）用于状态机与入参校验审计。</div></div>';
+  }
+
+  async function renderRuns(){
+    const d = await api('/api/logs?type=ai&limit=50');
+    const rows = d.items.map(x => {
+      const st = statusTag(x.run_status);
+      const src = sourceLabel(x.source);
+      let out = {};
+      try{ out = JSON.parse(x.output_result || '{}'); }catch(e){}
+      return '<tr><td class="mono nowrap">' + esc(x.ai_run_id) + '<div class="sub">' + fmt(x.created_at) + '</div></td>' +
+        '<td class="nowrap">' + esc(x.target_id) + '<div class="sub">' + esc(src) + ' · ' + esc(x.model_name) + '</div></td>' +
+        '<td class="nowrap">' + st + '<div class="sub">' + esc(x.error_type || '—') + '</div></td>' +
+        '<td class="nowrap">' + x.latency_ms + ' ms<div class="sub">' + esc(x.prompt_version) + '</div></td>' +
+        '<td>' + esc(out.recommendation || '—') + '<div class="sub">' + esc(x.input_summary) + '</div></td></tr>';
+    }).join('');
+    $('content').innerHTML = '<div class="card"><h3>AI 运行记录（ai_runs）</h3>' +
+      '<div class="desc">每次运行独立一行，含来源（真实模型 / 本地规则 / 故障注入）、状态、耗时与 Prompt 版本。重试不覆盖历史，人工意见单独存 ai_reviews。</div>' +
+      '<table class="tbl-fixed"><thead><tr><th style="width:196px">aiRunId</th><th style="width:176px">业务对象 / 来源</th><th style="width:112px">状态</th><th style="width:104px">耗时</th><th>建议结论 / 输入摘要</th></tr></thead><tbody>' +
+      (rows || '<tr><td colspan="5" class="empty">暂无记录</td></tr>') + '</tbody></table>' +
+      '<div class="foot-note">字段说明：input_summary 为脱敏摘要（候选人姓名不进入模型），input_masked 保存完整脱敏输入；' +
+      'raw_output 为模型/规则引擎的原始返回文本，normalized_output 为解析归一化后的结果，fallback_output 为降级时本地规则生成的结果；' +
+      'output_result 只保存页面展示用的最终结果（成功=归一化结果，降级=降级结果），不是"原始输出"。' +
+      (ME.role === 'HR' ? '' : '当前角色不含 input_masked，属按角色裁剪。') + '</div></div>';
+  }
+
+  async function renderMetrics(){
+    const m = await api('/api/metrics');
+    const pct = (v) => (v == null ? '0' : v) + '%';
+    const sm = m.alertSummary;
+
+    let banner;
+    if(sm.critical) banner = '<div class="notice err"><b>告警：' + sm.critical + ' 项达到严重级别</b>，另有 ' + sm.warn + ' 项预警，请按下方处理建议处置。</div>';
+    else if(sm.warn) banner = '<div class="notice warn"><b>预警：' + sm.warn + ' 项指标已触发阈值</b>（未达严重级别），建议关注并在下一次巡检前确认原因。</div>';
+    else banner = '<div class="notice ok"><b>全部 ' + sm.total + ' 项指标正常</b>，无阈值触发。</div>';
+
+    const alertRows = m.alerts.map(a => {
+      const lv = a.level === 'critical' ? '<span class="tag t-red">严重</span>'
+               : (a.level === 'warn' ? '<span class="tag t-amber">预警</span>' : '<span class="tag t-green">正常</span>');
+      return '<tr><td class="nowrap">' + esc(a.metric) + '</td>' +
+        '<td class="nowrap mono">' + esc(a.current) + '</td>' +
+        '<td class="nowrap">' + esc(a.rule) + '</td>' +
+        '<td class="nowrap">' + lv + '</td>' +
+        '<td style="white-space:normal;line-height:1.5">' + esc(a.suggestion) + '</td></tr>';
+    }).join('');
+
+    const srcRows = ['real', 'mock', 'fault_injected'].map(k => {
+      const g = (m.aiBySource || {})[k] || {total:0,success:0,fallback:0,failed:0,avgLatencyMs:0,successRate:0};
+      const label = k === 'real' ? '真实模型' : (k === 'mock' ? '本地规则（Mock）' : '故障注入');
+      return '<tr><td class="nowrap">' + label + '</td><td class="mono">' + g.total + '</td>' +
+        '<td class="mono">' + g.success + '</td><td class="mono">' + g.fallback + '</td>' +
+        '<td class="mono">' + g.successRate + '%</td><td class="mono">' + g.avgLatencyMs + ' ms</td></tr>';
+    }).join('');
+
+    const runs = m.trend.recentRuns || [];
+    const maxLat = Math.max.apply(null, runs.map(r => r.latencyMs).concat([1]));
+    const avgLat = m.ai.avgLatencyAllMs || 0;
+    const avgTop = Math.round(avgLat / maxLat * 88);
+    const bars = runs.length ? runs.map(r => {
+      const h = Math.max(9, Math.round(r.latencyMs / maxLat * 88));
+      const cls = r.status === 'SUCCESS' ? 'ok' : (r.status === 'FALLBACK' ? 'fb' : 'fl');
+      return '<div class="bar-wrap" title="' + esc(r.aiRunId + ' · ' + r.targetId + ' · ' + r.status + ' · ' + r.latencyMs + 'ms · ' + r.at) + '">' +
+        '<div class="bar-num">' + r.latencyMs + '</div>' +
+        '<div class="bar ' + cls + '" style="height:' + h + 'px"></div>' +
+        '<div class="bar-lbl">' + esc(r.at.slice(0, 5)) + '</div></div>';
+    }).join('') : '<div class="muted" style="font-size:12px">暂无运行记录</div>';
+
+    const dayRows = (m.trend.byDay || []).map(d =>
+      '<tr><td class="nowrap">' + esc(d.date) + '</td><td>' + d.total + '</td><td>' + d.success + '</td>' +
+      '<td>' + d.fallback + '</td><td>' + d.failed + '</td>' +
+      '<td>' + d.successRate + '%</td><td>' + d.avgMs + ' ms</td></tr>').join('');
+    const hourRows = (m.trend.byHour || []).map(h =>
+      '<tr><td class="nowrap">' + esc(h.bucket || h.hour) + ':00</td><td>' + h.total + '</td><td>' + h.success + '</td><td>' + h.fallback + '</td></tr>').join('');
+
+    $('content').innerHTML =
+      banner +
+      '<div class="kpis" style="margin-top:12px">' +
+        '<div class="kpi b"><div class="lbl">AI 调用成功率</div><div class="val">' + pct(m.ai.successRate) + '</div><div class="sub">成功 ' + m.ai.success + ' / 总运行 ' + m.ai.total + ' 次</div></div>' +
+        '<div class="kpi g"><div class="lbl">人工采纳率</div><div class="val">' + pct(m.review.adoptRate) + '</div><div class="sub">采纳 ' + m.review.adopted + ' / 已复核 ' + m.review.total + ' 次</div></div>' +
+        '<div class="kpi a"><div class="lbl">AI 平均响应时间</div><div class="val">' + m.ai.avgLatencyAllMs + '<span style="font-size:13px"> ms</span></div><div class="sub">成功运行平均 ' + m.ai.avgLatencySuccessMs + ' ms</div></div>' +
+        '<div class="kpi r"><div class="lbl">越权拦截（24h）</div><div class="val">' + m.security.deniedOps24h + '</div><div class="sub">累计 ' + m.security.deniedOps + ' 次 · 待复核积压 ' + m.review.pending + ' 条</div></div>' +
+      '</div>' +
+      '<div class="card" style="margin-top:14px"><h3>告警阈值与处理建议</h3>' +
+      '<div class="desc">阈值默认值面向演示环境，可在 <span class="mono">config.json</span> 的 <span class="mono">thresholds</span> 段覆盖。判定在每次 <span class="mono">GET /api/metrics</span> 时实时计算，不做后台推送。</div>' +
+      '<table class="tbl-fixed"><thead><tr><th style="width:130px">指标</th><th style="width:88px">当前值</th><th style="width:170px">阈值规则</th><th style="width:66px">状态</th><th>处理建议</th></tr></thead><tbody>' +
+      alertRows + '</tbody></table>' +
+      '<div class="foot-note">阈值口径：成功率下限 ' + m.thresholds.successRateMin + '%（严重线 ' + m.thresholds.successRateCritical + '%）、平均耗时上限 ' + m.thresholds.avgLatencyMaxMs + ' ms、24h 越权上限 ' + m.thresholds.deniedOpsMax + ' 次、待复核积压上限 ' + m.thresholds.pendingReviewMax + ' 条。</div></div>' +
+      '<div class="card" style="margin-top:12px"><h3>按来源分组（口径不可混算）</h3>' +
+      '<div class="desc">真实模型、本地规则（Mock）、故障注入三类的耗时与成功率量级不同，整体指标容易被某一类拉偏，因此单列。</div>' +
+      '<table><thead><tr><th>来源</th><th>运行数</th><th>成功</th><th>降级</th><th>成功率</th><th>平均耗时</th></tr></thead><tbody>' +
+      srcRows + '</tbody></table>' +
+      '<div class="foot-note">报告中「整体成功率」= 全部来源合计；引用真实模型性能时请只取「真实模型」这一行，不要把 Mock 的毫秒级耗时混进去。</div></div>' +
+      '<div class="card"><h3>AI 响应时间趋势（最近 ' + runs.length + ' 次运行）</h3>' +
+      '<div class="desc">按运行时间正序排列，柱高为该次运行耗时（毫秒）。降级运行耗时含等待超时，会明显高于正常调用——这正是「平均耗时被降级拉高」的直观原因。</div>' +
+      '<div class="bars" style="position:relative"><div class="avg-line" style="bottom:' + (avgTop + 19) + 'px"><span>平均 ' + avgLat + ' ms</span></div>' + bars + '</div>' +
+      '<div class="legend-row"><span><i style="background:#16a34a"></i>成功</span><span><i style="background:#e0a53c"></i>降级（含等待超时）</span><span><i style="background:#dc2626"></i>失败</span><span>纵轴按本次数据最大值等比缩放</span></div></div>' +
+      '<div class="card"><h3>分时段统计</h3><div class="desc">按天与按小时两个维度聚合，用于判断「某天/某时段异常集中」还是「整体劣化」。</div>' +
+      '<table class="tbl-fixed"><thead><tr><th style="width:118px">日期</th><th>运行数</th><th>成功</th><th>降级</th><th>失败</th><th>成功率</th><th>平均耗时</th></tr></thead><tbody>' +
+      (dayRows || '<tr><td colspan="7" class="empty">暂无数据</td></tr>') + '</tbody></table>' +
+      '<div style="height:12px"></div>' +
+      '<table class="tbl-fixed"><thead><tr><th style="width:118px">时段（24h 内）</th><th>运行数</th><th>成功</th><th>降级</th></tr></thead><tbody>' +
+      (hourRows || '<tr><td colspan="4" class="empty">暂无数据</td></tr>') + '</tbody></table></div>' +
+      '<div class="card"><h3>指标口径说明</h3><div class="desc">统计范围：' + esc(m.window.scope) + '；时间窗口 ' + esc(m.window.from) + ' ~ ' + esc(m.window.to) + '</div>' +
+      '<table class="tbl-fixed"><thead><tr><th style="width:130px">指标</th><th style="width:150px">数据来源</th><th>计算口径</th><th style="width:130px">当前结果</th></tr></thead><tbody>' +
+      '<tr><td>AI 调用成功率</td><td class="mono">ai_runs.run_status</td><td>SUCCESS 次数 ÷ 全部运行次数（含降级、失败），降级不计为成功</td><td>' + pct(m.ai.successRate) + '（' + m.ai.success + '/' + m.ai.total + '）</td></tr>' +
+      '<tr><td>AI 平均响应时间</td><td class="mono">ai_runs.latency_ms</td><td>全部已结束运行的算术平均；另给出仅 SUCCESS 的平均值，不含未结束任务</td><td>' + m.ai.avgLatencyAllMs + ' ms（成功 ' + m.ai.avgLatencySuccessMs + ' ms）</td></tr>' +
+      '<tr><td>人工采纳率</td><td class="mono">ai_reviews.decision</td><td>ADOPT ÷ 已复核总数（ADOPT + REJECT），未复核不计入分母</td><td>' + pct(m.review.adoptRate) + '（' + m.review.adopted + '/' + m.review.total + '）</td></tr>' +
+      '<tr><td>越权拦截次数</td><td class="mono">op_logs.result = DENIED</td><td>24h 窗口按条计数，覆盖权限不足与对象范围外两类拒绝；另给累计值</td><td>' + m.security.deniedOps24h + ' 次（累计 ' + m.security.deniedOps + '）</td></tr>' +
+      '<tr><td>待复核积压</td><td class="mono">ai_runs ⟕ ai_reviews</td><td>SUCCESS 且尚无任何复核记录的运行数，衡量「建议是否落地」</td><td>' + m.review.pending + ' 条</td></tr>' +
+      '</tbody></table>' +
+      '<div class="foot-note">AI 运行构成：成功 ' + m.ai.success + ' · 降级 ' + m.ai.fallback + ' · 失败 ' + m.ai.failed + '；业务申请 ' + m.security.applications + ' 条。</div></div>';
+  }
+
+  async function renderAdmin(){
+    const s = await api('/api/admin/settings');
+    const b = await api('/api/backups');
+    $('content').innerHTML =
+      '<div class="card"><h3>AI 故障注入（测试环境专用）</h3>' +
+      '<div class="desc">用于验证「AI 异常 → 降级 → 人工继续处理」链路。生产环境应关闭该开关。当前故障模式：<b id="curFault">' + esc(FAULT_LABEL[s.faultMode] || s.faultMode) + '</b></div>' +
+      '<div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap">' +
+      '<select id="faultMode" style="padding:8px 10px;border:1px solid var(--line);border-radius:8px">' +
+      ['none','fail','timeout','badjson','missing'].map(x => '<option value="' + x + '"' + (x===s.faultMode?' selected':'') + '>' + (FAULT_LABEL[x]) + '</option>').join('') +
+      '</select><button class="btn" onclick="setFault()">应用</button>' +
+      '<span class="muted" style="font-size:12px">模型配置：' + (s.aiConfigured ? '已配置真实 API Key' : '未配置 Key，默认使用 mock/规则引擎') + ' · ' + esc(s.model) + '</span></div>' +
+      '<div class="foot-note">故障注入只影响后续 AI 调用，不修改业务数据；每次调用仍写入 ai_runs，source 标记为 fault_injected。</div></div>' +
+      '<div class="card"><h3>数据备份与恢复核验</h3><div class="desc">备份使用 SQLite 在线备份，恢复到独立随机临时目录后核对 7 张表的字段摘要与 4 项可用性探针，不覆盖线上库，核验后自动清理临时目录。</div>' +
+      '<div class="actions"><button class="btn" onclick="doBackup()">立即备份</button>' +
+      '<button class="btn ghost" onclick="doRestore()">恢复到独立副本并核验</button></div>' +
+      '<div id="backupResult"></div><div class="foot-note">最近备份：' + (b.items.slice(0,3).map(esc).join('、') || '暂无') + '</div></div>' +
+      '<div class="card"><h3>服务健康检查</h3><div class="desc">GET /api/health：数据库完整性、运行时长、版本；记录数属运行数据，仅登录后返回。</div>' +
+      '<div class="actions"><button class="btn ghost" onclick="doHealth()">执行检查</button></div><div id="healthResult"></div></div>';
+  }
+  async function setFault(){
+    try{
+      const mode = document.getElementById('faultMode').value;
+      await api('/api/admin/fault', {method:'POST', body: JSON.stringify({mode})});
+      toast('故障模式已切换为 ' + mode, 'ok');
+      renderAdmin();
+    }catch(e){ toast(e.message,'err'); }
+  }
+  async function doBackup(){
+    try{
+      const r = await api('/api/admin/backup', {method:'POST', body:'{}'});
+      document.getElementById('backupResult').innerHTML = '<div class="notice ok">备份完成：' + esc(r.file) + ' · ' + (r.size/1024).toFixed(1) + ' KB · SHA256 前 32 位 ' + esc(r.sha256) + '</div>';
+    }catch(e){ toast(e.message,'err'); }
+  }
+  async function doRestore(){
+    try{
+      const b = await api('/api/backups');
+      if(!b.items.length){ return toast('暂无备份文件','err'); }
+      const r = await api('/api/admin/restore-verify', {method:'POST', body: JSON.stringify({file: b.items[0]})});
+      document.getElementById('backupResult').innerHTML = '<div class="notice ' + (r.matched ? 'ok' : 'warn') + '">恢复核验：文件 ' + esc(r.file) +
+        ' · 完整性 ' + esc(r.integrity) + ' · 恢复副本记录数 ' + JSON.stringify(r.restoredCounts) +
+        ' · 与线上一致：' + (r.matched ? '是' : '否') +
+        ' · 覆盖 ' + ((r.verifiedTables || []).length) + ' 张表 · 探针 ' +
+        ((r.probes || []).filter(function(p){ return p.ok; }).length + '/' + (r.probes || []).length) +
+        ' · 恢复路径 ' + esc(r.restorePath) + '</div><pre>' + esc(JSON.stringify(r, null, 2)) + '</pre>';
+    }catch(e){ toast(e.message,'err'); }
+  }
+  async function doHealth(){
+    const r = await api('/api/health');
+    document.getElementById('healthResult').innerHTML = '<div class="notice ' + (r.status==='ok'?'ok':'warn') + '">status=' + esc(r.status) + ' · db=' + esc(r.db) + ' · uptime=' + r.uptimeSec + 's · 记录数 ' + JSON.stringify(r.counts) + '</div>';
+  }
+
+  window.doLogin = doLogin; window.doLogout = doLogout; window.fill = fill;
+  window.go = go; window.openDetail = openDetail; window.runAI = runAI; window.review = review;
+  window.openAdvance = openAdvance; window.advance = advance; window.openReject = openReject; window.doReject = doReject;
+  window.openCreate = openCreate; window.createApp = createApp;
+  window.submitEval = submitEval;
+  window.setFault = setFault; window.doBackup = doBackup; window.doRestore = doRestore; window.doHealth = doHealth;
+
+  api('/api/me').then(async ()=>{ await boot(); }).catch(()=>{ showLogin(); });
+})();
+</script>
+</body>
+</html>
