@@ -26,10 +26,10 @@ python server.py
 http://127.0.0.1:8088
 ```
 
-首次启动会自动创建 `data/f4.db` 并写入 6 条虚构申请数据。看到如下输出即成功：
+首次启动会自动创建 `data/.db` 并写入 6 条虚构申请数据。看到如下输出即成功：
 
 ```
- 招聘单点模块生产级交付演示  F4-2.2
+ 招聘单点模块生产级交付演示 
  访问地址: http://127.0.0.1:8088
  演示账号: hr01/hr123456 · iv01/iv123456 · admin/admin123456
 ```
@@ -46,7 +46,7 @@ http://127.0.0.1:8088
 
 ```bash
 # 局域网放行（管理员终端，仅放行这一个端口）
-netsh advfirewall firewall add rule name="F4 ATS 8088" dir=in action=allow protocol=TCP localport=8088
+netsh advfirewall firewall add rule name=" ATS 8088" dir=in action=allow protocol=TCP localport=8088
 
 # 不同网络：不用隧道，直接用静态版（无需 Python、无需数据库、本机不用开机）
 cd 静态版 && python -m http.server 8090    # 本机自测；对外就把整个目录上传到静态托管
@@ -98,7 +98,7 @@ cd 静态版 && python -m http.server 8090    # 本机自测；对外就把整�
 │   └── test_concurrent.py # 并发与重复操作验证（8 并发 × 4 场景 + 一致性核对）
 ├── backups/               # 备份文件与恢复核验副本
 ├── scripts/
-│   └── export_f5_dataset.py  # 导出 F5 评测用脱敏样例（一行一次运行，多复核聚合成数组）
+│   └── export_f5_dataset.py  # 导出评测用脱敏样例（一行一次运行，多复核聚合成数组）
 ├── config.json            # 本地配置（含密钥，**不入库、不进交付包**）
 ├── .gitignore             # 排除 config.json / *.db / 运行产物
 ├── config.example.json    # 可选配置模板（端口、模型地址、超时）
