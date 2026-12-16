@@ -29,7 +29,7 @@ http://127.0.0.1:8088
 首次启动会自动创建 `data/f4.db` 并写入 6 条虚构申请数据。看到如下输出即成功：
 
 ```
- F4 · 招聘单点模块生产级交付演示  F4-2.2
+ 招聘单点模块生产级交付演示  F4-2.2
  访问地址: http://127.0.0.1:8088
  演示账号: hr01/hr123456 · iv01/iv123456 · admin/admin123456
 ```
@@ -49,7 +49,7 @@ http://127.0.0.1:8088
 netsh advfirewall firewall add rule name="F4 ATS 8088" dir=in action=allow protocol=TCP localport=8088
 
 # 不同网络：不用隧道，直接用静态版（无需 Python、无需数据库、本机不用开机）
-cd F4静态版 && python -m http.server 8090    # 本机自测；对外就把整个目录上传到静态托管
+cd 静态版 && python -m http.server 8090    # 本机自测；对外就把整个目录上传到静态托管
 #   账号与代码版一致：hr01/hr123456、iv01/iv123456、admin/admin123456
 ```
 
@@ -92,7 +92,7 @@ cd F4静态版 && python -m http.server 8090    # 本机自测；对外就把整
 │   └── index.html         # 单页前端：登录、看板、详情、日志、AI 记录、指标、系统管理
 ├── data/
 │   ├── seed.json          # 种子数据（6 条虚构申请，含手机号/邮箱/简历摘要）
-│   └── f4.db              # 运行时生成的 SQLite 库（首次启动创建）
+│   └── .db                # 运行时生成的 SQLite 库（首次启动创建）
 ├── tests/
 │   ├── test_api.py        # 22 条自动化验收测试（HTTP 级，独立临时库，不影响演示数据）
 │   └── test_concurrent.py # 并发与重复操作验证（8 并发 × 4 场景 + 一致性核对）
