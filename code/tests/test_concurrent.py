@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 """
-F4 选做 4：小规模并发与重复操作验证
+小规模并发与重复操作验证
 ============================================================
 运行：python tests/test_concurrent.py
 说明：
@@ -41,7 +41,7 @@ def _free_port():
         s.close()
 
 
-PORT = int(os.environ.get("F4_CONC_PORT", "0")) or _free_port()
+PORT = int(os.environ.get("ATS_CONC_PORT", "0")) or _free_port()
 ROOT = "http://127.0.0.1:%d" % PORT
 PY = sys.executable
 
@@ -79,15 +79,15 @@ class Server:
 
     def start(self):
         env = dict(os.environ)
-        env["F4_DB_PATH"] = self.db_path
-        env["F4_BACKUP_DIR"] = self.backup_dir
-        env["F4_PORT"] = str(PORT)
+        env["ATS_DB_PATH"] = self.db_path
+        env["ATS_BACKUP_DIR"] = self.backup_dir
+        env["ATS_PORT"] = str(PORT)
         # 同 test_api：用临时配置隔离本机 config.json 的真实模型密钥，保证离线可重复
         cfg_path = os.path.join(os.path.dirname(self.db_path), "config.test.json")
         with open(cfg_path, "w", encoding="utf-8") as fh:
             json.dump({"ai": {"apiKey": "", "baseUrl": "", "model": "", "timeout": 3}}, fh)
-        env["F4_CONFIG"] = cfg_path
-        for k in ("F4_AI_API_KEY", "F4_AI_BASE_URL", "F4_AI_MODEL", "F4_AI_TIMEOUT"):
+        env["ATS_CONFIG"] = cfg_path
+        for k in ("ATS_AI_API_KEY", "ATS_AI_BASE_URL", "ATS_AI_MODEL", "ATS_AI_TIMEOUT"):
             env.pop(k, None)
         self.proc = subprocess.Popen([PY, os.path.join(BASE, "server.py")], cwd=BASE, env=env,
                                      stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
@@ -134,7 +134,7 @@ def burst(n, method, path, cookie, body):
     return out
 
 
-class F4ConcurrentTest(unittest.TestCase):
+class ConcurrentTest(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
         cls.tmp = tempfile.mkdtemp(prefix="f4conc_")
@@ -145,7 +145,7 @@ class F4ConcurrentTest(unittest.TestCase):
         cls.hr = cls.login("hr01", "hr123456")
         cls.admin = cls.login("admin", "admin123456")
         log("=" * 74)
-        log("F4 小规模并发与重复操作验证")
+        log("小规模并发与重复操作验证")
         log("被测服务：单进程 ThreadingHTTPServer + SQLite(WAL)，端口由系统动态分配（本轮 %d）" % PORT)
         log("并发方式：threading.Barrier 对齐后同时发射（本机 Windows，非压测环境）")
         log("并发度：%d 请求/场景" % CONCURRENCY)

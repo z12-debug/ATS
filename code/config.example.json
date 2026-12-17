@@ -7,7 +7,7 @@
     "model": "你的模型名或推理接入点ID（如 ep-xxxx）",
     "timeout": 60,
     "fallbackToRules": true,
-    "promptVersion": "f4-v1.3"
+    "promptVersion": "v1.3"
   },
   "thresholds": {
     "successRateMin": 80.0,

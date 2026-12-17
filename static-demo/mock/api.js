@@ -1,6 +1,6 @@
-/* F4 静态演示版 · Mock API
+/* ATS 静态演示版 · Mock API
  * ---------------------------------------------------------------
- * 用浏览器内数据模拟 F4 代码版的服务端接口，接口路径、返回结构、
+ * 用浏览器内数据模拟代码版的服务端接口，接口路径、返回结构、
  * 状态码、角色裁剪规则与 server.py 保持一致，前端无需改动一行。
  *
  * 与代码版的差别（必须清楚）：
@@ -34,7 +34,7 @@
 
   function save() { store(KEY, JSON.stringify(DB)); }
 
-  window.F4_RESET = function () {
+  window.RESET_DATA = function () {
     DB = clone(window.MOCK_DB);
     store(KEY, null);
     store(SKEY, null);
@@ -261,7 +261,7 @@
       ai_run_id: newId('AIR'),
       target_id: app.id,
       task_name: '候选人推进建议（N1-N7）',
-      prompt_version: 'f4-v1.3',
+      prompt_version: 'v1.3',
       model_name: status === 'SUCCESS' ? 'mock-rules' : 'fault-injected',
       source: source,
       input_summary: app.id + ' · ' + app.current_stage + ' · 停留 ' + workdaysBetween(app.updated_at, now()) + ' 工作日 · 简历 ' + (app.resume_summary || '').length + ' 字',
@@ -756,5 +756,5 @@
     });
   };
 
-  console.log('[F4 静态演示版] Mock API 已启用，数据存于 localStorage；点右下角可重置。');
+  console.log('[ATS 静态演示版] Mock API 已启用，数据存于 localStorage；点右下角可重置。');
 })();

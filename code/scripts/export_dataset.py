@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 """
-导出 F5 评测用的脱敏样例数据
+导出评测用的脱敏样例数据
 ============================================================
 用途：把 ai_runs 与 ai_reviews 关联成一份「一行一次运行」的评测样本，
-      字段与 F4 任务书中 F5 交接表一致，供下一阶段做准确率/采纳率分析。
+      字段与评测交接表一致，供下一阶段做准确率/采纳率分析。
 
 关键约定：
 - **一行 = 一次 AI 运行**（不是一次复核）。同一运行被多个 HR 复核时，
@@ -16,9 +16,9 @@
 - 人工修改结果 `humanEditedResult` 与 AI 结果分开存放，附带差异摘要 `diff`。
 
 用法：
-    python scripts/export_f5_dataset.py
-    python scripts/export_f5_dataset.py --out f5_samples.json --limit 200
-    F4_DB_PATH=data/f4.db python scripts/export_f5_dataset.py
+    python scripts/export_dataset.py
+    python scripts/export_dataset.py --out f5_samples.json --limit 200
+    ATS_DB_PATH=data/ats.db python scripts/export_dataset.py
 
 只读：脚本不写数据库，仅导出；输出中的手机号/邮箱会再次经过脱敏正则，
 即使历史记录里混入了未脱敏内容也不会被带出去。
@@ -134,8 +134,8 @@ def build(runs, grouped):
 
 
 def main(argv=None):
-    ap = argparse.ArgumentParser(description="导出 F5 评测用脱敏样例数据")
-    ap.add_argument("--db", default=DB_PATH, help="数据库路径（默认取 F4_DB_PATH 或 data/f4.db）")
+    ap = argparse.ArgumentParser(description="导出评测用脱敏样例数据")
+    ap.add_argument("--db", default=DB_PATH, help="数据库路径（默认取 ATS_DB_PATH 或 data/ats.db）")
     ap.add_argument("--out", default=os.path.join(BASE, "f5_samples.json"), help="输出文件")
     ap.add_argument("--limit", type=int, default=500, help="最多导出多少条运行记录")
     args = ap.parse_args(argv)
@@ -155,7 +155,7 @@ def main(argv=None):
         "source": os.path.basename(args.db),
         "total": len(samples),
         "granularity": "一行一次 AI 运行；多个人工复核聚合在 humanReviews 数组里",
-        "note": "输入已脱敏；AI 原始输出/归一化结果/降级结果分列，人工意见与修改结果单独保留，可直接用于 F5 准确率与采纳率分析。",
+        "note": "输入已脱敏；AI 原始输出/归一化结果/降级结果分列，人工意见与修改结果单独保留，可直接用于 准确率与采纳率分析。",
         "samples": json.loads(blob),
     }
     with open(args.out, "w", encoding="utf-8") as fh:

@@ -1,11 +1,11 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 """
-F4 · ATS 招聘单点模块「生产级交付」演示服务
+ATS 招聘单点模块「交付版」演示服务
 ============================================================
 零第三方依赖：Python 3.9+ 标准库（http.server + sqlite3 + urllib）。
 
-设计目标（对应 F4 五项必做）：
+设计目标（对应五项必做）：
 1. 服务端鉴权：登录签发会话 token，角色从数据库读取，绝不信任前端传入的角色；
 2. 对象范围：面试官只能看分配给自己的申请，且联系方式脱敏；
 3. 状态机：只允许推进到「下一个阶段」，跳阶/重复提交/终态操作一律拒绝且不改数据；
@@ -40,10 +40,10 @@ from urllib.parse import urlparse, parse_qs
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 DATA_DIR = os.path.join(BASE_DIR, "data")
 WEB_DIR = os.path.join(BASE_DIR, "web")
-BACKUP_DIR = os.environ.get("F4_BACKUP_DIR") or os.path.join(BASE_DIR, "backups")
-DB_PATH = os.environ.get("F4_DB_PATH") or os.path.join(DATA_DIR, "f4.db")
+BACKUP_DIR = os.environ.get("ATS_BACKUP_DIR") or os.path.join(BASE_DIR, "backups")
+DB_PATH = os.environ.get("ATS_DB_PATH") or os.path.join(DATA_DIR, "ats.db")
 SEED_PATH = os.path.join(DATA_DIR, "seed.json")
-CONFIG_PATH = os.environ.get("F4_CONFIG") or os.path.join(BASE_DIR, "config.json")
+CONFIG_PATH = os.environ.get("ATS_CONFIG") or os.path.join(BASE_DIR, "config.json")
 
 # 静态资源类型映射：只有 index.html 一个文件时无所谓，但放进图片/字体就会错标
 STATIC_MIME = {
@@ -63,8 +63,8 @@ STATIC_MIME = {
 STAGES = ["简历待处理", "简历筛选", "技术初筛", "面试安排", "人工评估", "已录用"]
 TERMINAL = {"已淘汰", "已录用"}
 SLA_WORKDAYS = {"简历待处理": 1, "简历筛选": 3, "技术初筛": 3, "面试安排": 2, "人工评估": 5}
-PROMPT_VERSION = "f4-v1.3"
-APP_VERSION = "F4-2.2"
+PROMPT_VERSION = "v1.3"
+APP_VERSION = "2.2"
 
 # 登录失败限流：唯一一条「未授权即可触发」的写路径，必须自己设上限。
 # 同一 (IP, 账号) 5 分钟内失败 10 次后返回 429；窗口内只写首条与触发限流那一条审计日志，
@@ -130,9 +130,9 @@ DEFAULT_CONFIG = {
 # --------------------------------------------------------------------------
 # 基础工具
 # --------------------------------------------------------------------------
-# 交付证据复现：设置 F4_NOW_MS 可把「当前时间」冻结在指定毫秒，用于按同一时点
+# 交付证据复现：设置 ATS_NOW_MS 可把「当前时间」冻结在指定毫秒，用于按同一时点
 # 重新导出指标与截图；正常启动不设该变量，行为与系统时钟一致。
-_FAKE_NOW_MS = int(os.environ.get("F4_NOW_MS", "0") or 0)
+_FAKE_NOW_MS = int(os.environ.get("ATS_NOW_MS", "0") or 0)
 
 
 def now_ms():
@@ -157,13 +157,13 @@ def load_config():
             print("[warn] config.json 解析失败，使用默认配置：%s" % exc)
     # 密钥与模型配置支持环境变量覆盖（便于 CI / 演示机切换），密钥不落库、不写日志、不回显
     # 优先级：环境变量 > config.json 的 ai.apiKey；都为空则走本地规则引擎（mock），保证离线可演示
-    cfg["ai"]["apiKey"] = os.environ.get("F4_AI_API_KEY") or cfg["ai"].get("apiKey", "")
-    if os.environ.get("F4_AI_BASE_URL"):
-        cfg["ai"]["baseUrl"] = os.environ["F4_AI_BASE_URL"]
-    if os.environ.get("F4_AI_MODEL"):
-        cfg["ai"]["model"] = os.environ["F4_AI_MODEL"]
-    if os.environ.get("F4_AI_TIMEOUT"):
-        cfg["ai"]["timeout"] = int(os.environ["F4_AI_TIMEOUT"])
+    cfg["ai"]["apiKey"] = os.environ.get("ATS_AI_API_KEY") or cfg["ai"].get("apiKey", "")
+    if os.environ.get("ATS_AI_BASE_URL"):
+        cfg["ai"]["baseUrl"] = os.environ["ATS_AI_BASE_URL"]
+    if os.environ.get("ATS_AI_MODEL"):
+        cfg["ai"]["model"] = os.environ["ATS_AI_MODEL"]
+    if os.environ.get("ATS_AI_TIMEOUT"):
+        cfg["ai"]["timeout"] = int(os.environ["ATS_AI_TIMEOUT"])
     return cfg
 
 
@@ -764,7 +764,7 @@ def match_must(resume):
 
 
 def rule_engine(app, now=None):
-    """本地规则建议：与 F3 的 N5 提示词规则同源，可作为 AI 降级兜底。"""
+    """本地规则建议：与早期 N5 提示词规则同源，可作为 AI 降级兜底。"""
     now = now or now_ms()
     stage = app["current_stage"]
     stay = workdays_between(app["updated_at"], now)
@@ -1008,7 +1008,7 @@ def prompt_version_of(cfg):
 
 
 def classify_issue(status, error_type, fault, result):
-    """F5 评测用的 issueType：一行一次运行，标注这次运行的主要问题类型。"""
+    """评测用的 issueType：一行一次运行，标注这次运行的主要问题类型。"""
     if status == "FAILED":
         return error_type or "AI_CALL_FAILED"
     if status == "FALLBACK":
@@ -1612,7 +1612,7 @@ def table_digest(conn, table, limit=None):
 
 
 class Handler(BaseHTTPRequestHandler):
-    server_version = "F4ATS/" + APP_VERSION
+    server_version = "ATS/" + APP_VERSION
     started_at = now_ms()
 
     # ---------- 基础 ----------
@@ -2250,14 +2250,14 @@ def port_in_use(host, port):
 def main():
     cfg = load_config()
     init_db(force="--reset" in sys.argv)
-    port = int(os.environ.get("F4_PORT", cfg["port"]))
+    port = int(os.environ.get("ATS_PORT", cfg["port"]))
     host = cfg["host"]
     if port_in_use(host, port):
         print("=" * 64)
         print("[启动失败] %s:%d 已有服务在监听，可能已经启动过一个实例。" % (host, port))
         print("  处理方式：")
         print("  1) 直接使用已运行的实例：http://127.0.0.1:%d" % port)
-        print("  2) 换端口启动：F4_PORT=8089 python server.py（或改 config.json 的 port）")
+        print("  2) 换端口启动：ATS_PORT=8089 python server.py（或改 config.json 的 port）")
         print("  3) 确认要重启：先停掉旧进程（任务管理器或 taskkill），再启动")
         print("  4) 想确认是谁占用：netstat -ano | findstr :%d" % port)
         print("=" * 64)
@@ -2265,7 +2265,7 @@ def main():
 
 
     print("=" * 64)
-    print(" F4 · 招聘单点模块生产级交付演示  %s" % APP_VERSION)
+    print(" ATS 招聘单点模块交付演示  %s" % APP_VERSION)
     print(" 访问地址: http://%s:%d" % (host, port))
     print(" 演示账号: hr01/hr123456 · iv01/iv123456 · admin/admin123456")
     print(" 数据库  : %s" % DB_PATH)
@@ -2280,7 +2280,7 @@ def main():
         print("=" * 64)
         print("[启动失败] 无法监听 %s:%d（%s）" % (host, port, exc))
         print("  可能原因与处理：")
-        print("  1) 端口已被占用：换一个端口，改 config.json 的 port，或临时用 F4_PORT=8089 python server.py")
+        print("  1) 端口已被占用：换一个端口，改 config.json 的 port，或临时用 ATS_PORT=8089 python server.py")
         print("  2) 端口被系统保留/权限不足：换一个 1024 以上、未被系统保留的端口，或用管理员权限运行")
         print("  3) 要让局域网其他人访问：把 config.json 的 host 改成 0.0.0.0，并在防火墙放行该端口")
         print("=" * 64)

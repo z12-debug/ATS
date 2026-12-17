@@ -1,11 +1,11 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 """
-F4 最小验收测试（全自动，22 条）
+ATS 最小验收测试（全自动，22 条）
 ============================================================
 运行：python tests/test_api.py -v
 说明：
-- 用临时目录 + 独立端口启动被测服务，不污染演示库 data/f4.db；
+- 用临时目录 + 独立端口启动被测服务，不污染演示库 data/ats.db；
 - 全部通过 HTTP 接口验证，包含越权、降级、非法跳转、重启、备份恢复；
 - 输出每条用例的通过条件与实际结果，可直接作为验收证据。
 """
@@ -26,7 +26,7 @@ import urllib.error
 import urllib.request
 
 BASE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-PORT = int(os.environ.get("F4_TEST_PORT", "8011"))
+PORT = int(os.environ.get("ATS_TEST_PORT", "8011"))
 ROOT = "http://127.0.0.1:%d" % PORT
 PY = sys.executable
 
@@ -52,16 +52,16 @@ class Server:
 
     def start(self):
         env = dict(os.environ)
-        env["F4_DB_PATH"] = self.db_path
-        env["F4_BACKUP_DIR"] = self.backup_dir
-        env["F4_PORT"] = str(PORT)
+        env["ATS_DB_PATH"] = self.db_path
+        env["ATS_BACKUP_DIR"] = self.backup_dir
+        env["ATS_PORT"] = str(PORT)
         # 测试必须离线且确定性：用临时配置顶掉仓库里的 config.json，
         # 否则一旦本机配了真实模型密钥，AI 用例会走网络（单次 30s 级）导致超时。
         cfg_path = os.path.join(os.path.dirname(self.db_path), "config.test.json")
         with open(cfg_path, "w", encoding="utf-8") as fh:
             json.dump({"ai": {"apiKey": "", "baseUrl": "", "model": "", "timeout": 3}}, fh)
-        env["F4_CONFIG"] = cfg_path
-        for k in ("F4_AI_API_KEY", "F4_AI_BASE_URL", "F4_AI_MODEL", "F4_AI_TIMEOUT"):
+        env["ATS_CONFIG"] = cfg_path
+        for k in ("ATS_AI_API_KEY", "ATS_AI_BASE_URL", "ATS_AI_MODEL", "ATS_AI_TIMEOUT"):
             env.pop(k, None)
         self.proc = subprocess.Popen([PY, os.path.join(BASE, "server.py")], cwd=BASE, env=env,
                                      stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
@@ -85,7 +85,7 @@ class Server:
         self.proc = None
 
 
-class F4AcceptanceTest(unittest.TestCase):
+class AcceptanceTest(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
         # 固定端口在「上次测试刚结束 / 另一个实例还在」时会被占用，导致整轮误报。
@@ -269,7 +269,7 @@ class F4AcceptanceTest(unittest.TestCase):
             self.assertEqual(c["restoredDigest"], c["liveDigest"], c)
         self.assertEqual(res.get("drift"), [], res.get("drift"))
         # 恢复只允许读备份目录内的文件：路径穿越与任意文件名都必须被拒
-        for bad in ("../../data/f4.db", "..\\..\\data\\f4.db", "f4.db", "", "f4_backup_x.db"):
+        for bad in ("../../data/ats.db", "..\\..\\data\\ats.db", "ats.db", "", "f4_backup_x.db"):
             code, res, _ = call("POST", "/api/admin/restore-verify", self.admin, {"file": bad})
             self.assertIn(code, (400, 404), "非法备份名 %r 应被拒绝，实际 %s %s" % (bad, code, res))
 
@@ -708,9 +708,9 @@ class F4AcceptanceTest(unittest.TestCase):
         empty = os.path.join(self.tmp, "empty.db")
         open(empty, "wb").close()
         env = dict(os.environ)
-        env["F4_DB_PATH"] = empty
-        env["F4_BACKUP_DIR"] = self.server.backup_dir
-        env["F4_CONFIG"] = os.path.join(self.tmp, "config.test.json")
+        env["ATS_DB_PATH"] = empty
+        env["ATS_BACKUP_DIR"] = self.server.backup_dir
+        env["ATS_CONFIG"] = os.path.join(self.tmp, "config.test.json")
         out = subprocess.check_output(
             [PY, "-c", "import json,server;print(json.dumps(server.db_health()))"],
             cwd=BASE, env=env, timeout=30)

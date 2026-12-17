@@ -55,7 +55,7 @@ cd 静态版 && python -m http.server 8090    # 本机自测；对外就把整�
 
 **为什么不给公网开隧道**：隧道地址是会话级的（进程退出或电脑休眠即失效，每次启动域名都变），且要求本机 7×24 开机；更关键的是它会把公开演示账号摊到公网上，`hr01` 能看到完整手机号与简历。评审要看界面时，静态版更快也更稳。
 
-> 静态版的权限与审计是**浏览器内 Mock**，只用于展示；「服务端鉴权」「服务端持久化审计」的证据只来自本目录（`F4代码`）。代码版的审计是 SQLite 持久化 + 页面无修改入口，**没有哈希链/签名**，不宣称「防篡改」。详细步骤与失败排查见 `附件材料/部署与运行说明.md`。
+> 静态版的权限与审计是**浏览器内 Mock**，只用于展示；「服务端鉴权」「服务端持久化审计」的证据只来自本目录（`code`）。代码版的审计是 SQLite 持久化 + 页面无修改入口，**没有哈希链/签名**，不宣称「防篡改」。详细步骤与失败排查见 `附件材料/部署与运行说明.md`。
 
 ## 3. 演示账号与权限
 
@@ -98,7 +98,7 @@ cd 静态版 && python -m http.server 8090    # 本机自测；对外就把整�
 │   └── test_concurrent.py # 并发与重复操作验证（8 并发 × 4 场景 + 一致性核对）
 ├── backups/               # 备份文件与恢复核验副本
 ├── scripts/
-│   └── export_f5_dataset.py  # 导出评测用脱敏样例（一行一次运行，多复核聚合成数组）
+│   └── export_dataset.py  # 导出评测用脱敏样例（一行一次运行，多复核聚合成数组）
 ├── config.json            # 本地配置（含密钥，**不入库、不进交付包**）
 ├── .gitignore             # 排除 config.json / *.db / 运行产物
 ├── config.example.json    # 可选配置模板（端口、模型地址、超时）
@@ -183,9 +183,9 @@ python tests/test_concurrent.py
 
 ```bash
 # Windows PowerShell
-$env:F4_AI_API_KEY="你的密钥"
-$env:F4_AI_BASE_URL="https://ark.cn-beijing.volces.com/api/v3"
-$env:F4_AI_MODEL="你的接入点 ID 或模型名"
+$env:ATS_AI_API_KEY="你的密钥"
+$env:ATS_AI_BASE_URL="https://ark.cn-beijing.volces.com/api/v3"
+$env:ATS_AI_MODEL="你的接入点 ID 或模型名"
 python server.py
 ```
 
@@ -209,19 +209,19 @@ python server.py
 
 | 现象 | 原因与处理 |
 |---|---|
-| 页面打不开 / 连接被拒绝 | 服务未启动或端口被占；换端口后重启：`$env:F4_PORT=8010`（管理员窗口）/ `set F4_PORT=8010`（CMD）/ `export F4_PORT=8010`（macOS、Linux） |
+| 页面打不开 / 连接被拒绝 | 服务未启动或端口被占；换端口后重启：`$env:ATS_PORT=8010`（管理员窗口）/ `set ATS_PORT=8010`（CMD）/ `export ATS_PORT=8010`（macOS、Linux） |
 | 登录提示账号或密码错误 | 账号是 `hr01`/`iv01`/`admin`，不是姓名；密码见上表 |
-| 数据为空 | 删掉 `data/f4.db` 后重启，会重新导入 `data/seed.json` |
+| 数据为空 | 删掉 `data/ats.db` 后重启，会重新导入 `data/seed.json` |
 | AI 一直显示"降级" | 管理页故障注入未关闭，或未配置 Key；改为「关闭」并确认配置 |
 | 接真实模型后周期性降级、`error_type=AI_TIMEOUT` | 推理型模型单次 30s 左右，`config.json` 的 `ai.timeout` 要按实测值的 2 倍留余量（如 60s）；改完保存即热加载生效 |
 | 面试官点「操作日志/运行指标」提示无权查看 | 正常行为：审计数据仅 HR 与管理员可读；侧栏已按角色隐藏入口，直接改地址访问会看到「无权查看」提示 |
 | 降级运行提示「没有可采纳的 AI 建议」 | 当 `ai.fallbackToRules=false` 且模型失败时不会生成兜底建议，此时不允许复核（区别于「不采纳」），按人工流程推进业务即可 |
-| 启动报 `[启动失败] 无法监听 127.0.0.1:8088` | 端口被占用，换端口启动：`$env:F4_PORT=8089; python server.py`（管理员窗口）/ `set F4_PORT=8089 && python server.py`（CMD）/ `F4_PORT=8089 python server.py`（macOS、Linux），或改 `config.json` 的 `port` |
+| 启动报 `[启动失败] 无法监听 127.0.0.1:8088` | 端口被占用，换端口启动：`$env:ATS_PORT=8089; python server.py`（管理员窗口）/ `set ATS_PORT=8089 && python server.py`（CMD）/ `ATS_PORT=8089 python server.py`（macOS、Linux），或改 `config.json` 的 `port` |
 | 静态版页面空白 / 改完不生效 | 直接双击 `file://` 打开，或浏览器缓存了旧页面 | 用 `python -m http.server 8090` 起本地静态服务；`Ctrl+F5` 强刷 |
 | 接口返回 500「服务端处理异常」 | 未预期异常已被统一接住并打印到控制台（含 traceback）；按控制台日志定位，不会出现「连接被断开、看不到状态码」 |
 | 备份点两次只看到一个文件 | 备份名精确到毫秒（`..._HHMMSS_mmm.db`），同毫秒并发会加 `_r1/_r2` 后缀，且用独占创建避免覆盖；秒级旧文件名仍可用于恢复核验 |
 | 登录返回 429「失败次数过多」 | 同一 IP + 账号 5 分钟内失败 10 次的保护；等待提示秒数后重试，成功登录会立即清零计数 |
 | 页面突然跳回登录页 / 接口返回 401 | 会话 8 小时到期（服务端判定），重新登录即可；这是预期行为，不是掉线 |
 | 连续点开同一申请只看到一条 VIEW 日志 | 正常：同一人 5 分钟内重复浏览同一对象只记第一条，避免浏览动作把日志刷屏 |
-| 想恢复初始演示数据 | 停止服务 → 删除 `data/f4.db` → 重启 |
+| 想恢复初始演示数据 | 停止服务 → 删除 `data/ats.db` → 重启 |
 | 备份核验显示"与线上不一致" | 备份后又有新操作；重新备份再核验即可（比对的是快照时点） |
